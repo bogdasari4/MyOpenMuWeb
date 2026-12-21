@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Module API examples
+
+- Add two opt-in educational module packages demonstrating public API 3, admin CRUD, localization, lifecycle, migration, registrations and optional service integration.
+- Document package assembly, verification and known limitations. No Core or default theme changes.
+- PHP 8.2 lint: 12/12; package validation, isolated runtime registration, Twig compilation and owner rollback passed. Live PostgreSQL/OpenMU and actual CRUD not executed.
+
 ## 2026-12-21 — README language selection
 
 - Made Russian the default repository README and moved the full English version to README.en.md.

@@ -1,0 +1,4 @@
+{% set d = attribute(page.account, 'myopenmuweb.example.character')|default(attribute(page.account, 'myopenmuweb.example.account')) %}
+<h1>{{ d.labels.title }}</h1>
+<ul class="nav nav-tabs">{% for item in page.account.nav %}<li><a class="nav-link {{ item.active }}" href="{{ url(item.link) }}">{{ item.name }}</a></li>{% endfor %}</ul>
+<p>{{ d.labels.characters }}: {{ d.characters }}</p><p>{{ d.labels.wallet }}: {{ d.wallet ? d.labels.yes : d.labels.no }}</p>

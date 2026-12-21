@@ -1,0 +1,9 @@
+{% extends '@system/Admin/Layout.html' %}
+{% set d = page.admin.example %}
+{% block title %}{{ d.labels.title }}{% endblock %}
+{% block admin_title %}{{ d.labels.title }}{% endblock %}
+{% block admin_content %}
+<section class="admin-card p-3 mb-3"><form method="post" action="{{ url(d.save) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="settings"><label>{{ d.labels.limit }} <input name="limit" type="number" min="1" max="100" value="{{ d.settings.limit }}" required></label> <button class="btn btn-primary">{{ d.labels.save }}</button></form></section>
+<section class="admin-card p-3 mb-3"><form method="post" action="{{ url(d.save) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="create"><label>{{ d.labels.body }} <textarea name="body" required maxlength="2000"></textarea></label> <button class="btn btn-primary">{{ d.labels.create }}</button></form></section>
+{% for item in d.items %}<section class="admin-card p-3 mb-3"><form method="post" action="{{ url(d.save) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="id" value="{{ item.id }}"><label>{{ d.labels.body }} <textarea name="body" required maxlength="2000">{{ item.body }}</textarea></label><button name="action" value="update" class="btn btn-primary">{{ d.labels.update }}</button> <button name="action" value="delete" class="btn btn-outline-danger" formnovalidate>{{ d.labels.delete }}</button></form></section>{% else %}<p>{{ d.labels.empty }}</p>{% endfor %}
+{% endblock %}

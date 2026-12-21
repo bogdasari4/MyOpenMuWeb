@@ -1,0 +1,19 @@
+{
+  "id": "myopenmuweb.example",
+  "name": "Example — Notices",
+  "version": "1.0.0",
+  "coreApi": 3,
+  "entry": "MyOpenMuWeb\\Example\\ExampleModule",
+  "autoload": {
+    "namespace": "MyOpenMuWeb\\Example\\",
+    "path": "Src"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "myopenmuweb.wallet": "^1.0.2"
+  },
+  "migrations": {
+    "001_notices": "MyOpenMuWeb\\Example\\Migration\\CreateNotices"
+  },
+  "databasePrefix": "ExampleNotice"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "myopenmuweb.example-consumer",
+  "name": "Example — Consumer",
+  "version": "1.0.0",
+  "coreApi": 3,
+  "entry": "MyOpenMuWeb\\ExampleConsumer\\ConsumerModule",
+  "autoload": {
+    "namespace": "MyOpenMuWeb\\ExampleConsumer\\",
+    "path": "Src"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "myopenmuweb.example": "^1.0.0"
+  },
+  "migrations": {}
+}

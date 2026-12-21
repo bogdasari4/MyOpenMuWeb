@@ -1,0 +1,6 @@
+{% set d = page.example %}
+<link rel="stylesheet" href="{{ asset('myopenmuweb.example','Css/example.css') }}">
+<h1>{{ d.labels.title }}</h1>
+{% include '@myopenmuweb.example/Block.html' with {summary:d.summary, labels:d.labels} only %}
+<div class="example-notices">{% for notice in d.items %}<article>{{ notice.body }}</article>{% else %}<p>{{ d.labels.empty }}</p>{% endfor %}</div>
+<script defer src="{{ asset('myopenmuweb.example','Js/example.js') }}"></script>
