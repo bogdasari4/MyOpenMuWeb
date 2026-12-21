@@ -2,7 +2,7 @@
 
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
-[![Module API 3](https://img.shields.io/badge/Module%20API-3-blue)](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Hooks)
+[![Module API 3](https://img.shields.io/badge/Module%20API-3-blue)](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules#точки-расширения)
 
 **English** · [Русский](README.md) · [Documentation (Wiki)](https://github.com/bogdasari4/MyOpenMuWeb/wiki) · [Changelog](CHANGELOG.md)
 
@@ -41,8 +41,8 @@ For updates, back up PostgreSQL and the existing deployment and test migration s
 | [Administration](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Administration) | Settings, scheduler, module management |
 | [OpenMU](https://github.com/bogdasari4/MyOpenMuWeb/wiki/OpenMU) | API contract and compatibility |
 | [Architecture](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Architecture) | Core and project structure |
-| [Modules](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules) | Build and install your first module |
-| [Hooks](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Hooks) | Module API and events |
+| [Modules](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules) | Complete development guide, examples and extension API |
+| [Hooks](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules#точки-расширения) | Module API and events |
 | [Templates](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Templates) | Twig themes and localization |
 | [Wallet](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Wallet) | Optional Wallet module |
 | [Troubleshooting](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Troubleshooting) | Common errors and checks |

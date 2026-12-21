@@ -2,7 +2,7 @@
 
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
-[![Module API 3](https://img.shields.io/badge/Module%20API-3-blue)](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Hooks)
+[![Module API 3](https://img.shields.io/badge/Module%20API-3-blue)](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules#точки-расширения)
 
 **Русский** · [English](README.en.md) · [Документация (Wiki)](https://github.com/bogdasari4/MyOpenMuWeb/wiki) · [История изменений](CHANGELOG.md)
 
@@ -41,8 +41,8 @@ composer install --no-dev --optimize-autoloader
 | [Администрирование](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Administration) | Настройки, планировщик, управление модулями |
 | [OpenMU](https://github.com/bogdasari4/MyOpenMuWeb/wiki/OpenMU) | Контракт API и совместимость |
 | [Архитектура ядра](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Architecture) | Структура проекта и ядра |
-| [Создание модулей](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules) | Разработка и установка первого модуля |
-| [Хуки и API](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Hooks) | API модулей и события |
+| [Разработка модулей](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules) | Полное руководство, примеры и API расширений |
+| [Хуки и API](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules#точки-расширения) | API модулей и события |
 | [Шаблоны и локализация](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Templates) | Twig, темы и переводы |
 | [Wallet](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Wallet) | Опциональный модуль кошелька |
 | [Диагностика](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Troubleshooting) | Типичные ошибки и проверки |
