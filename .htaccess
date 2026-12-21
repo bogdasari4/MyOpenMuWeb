@@ -16,7 +16,7 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteRule ^(?:App|Modules|Templates|Tests|Storage)(?:/|$) - [F,L,NC]
 
 # Internal root files are not part of the HTTP surface.
-RewriteRule ^(?:composer\.(?:json|lock)|CORE_R1_PLAN\.xlsx|CHANGES_FOR_COMMIT\.txt|README\.md|LICENSE|\.gitignore)$ - [F,L,NC]
+RewriteRule ^(?:composer\.(?:json|lock)|CORE_R1_PLAN\.xlsx|CHANGES_FOR_COMMIT\.txt|README(?:\.ru)?\.md|CHANGELOG\.md|CONTRIBUTING\.md|SECURITY\.md|LICENSE|\.gitignore)$ - [F,L,NC]
 
 # Per-directory rewrite keeps the application mount path automatically.
 RewriteCond %{REQUEST_FILENAME} !-f

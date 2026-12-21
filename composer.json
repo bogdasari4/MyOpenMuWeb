@@ -1,14 +1,15 @@
 {
     "name": "bogdanreva/openmuweb",
     "type": "project",
-    "description": "Website for OpenMu",
+    "description": "Modular PHP content management system for OpenMU game servers",
     "keywords": [
         "openmu",
-        "Website",
-        "MUnique",
+        "cms",
+        "mu-online",
+        "postgresql",
         "php"
     ],
-    "license": "MIT",
+    "license": "GPL-3.0-only",
     "authors": [
         {
             "name": "Bogdan Reva",
@@ -34,5 +35,11 @@
         "psr-4": {
             "App\\": "App/"
         }
+    },
+    "homepage": "https://github.com/bogdasari4/MyOpenMuWeb",
+    "support": {
+        "issues": "https://github.com/bogdasari4/MyOpenMuWeb/issues",
+        "docs": "https://github.com/bogdasari4/MyOpenMuWeb/wiki",
+        "source": "https://github.com/bogdasari4/MyOpenMuWeb"
     }
 }

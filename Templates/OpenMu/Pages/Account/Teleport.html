@@ -1,4 +1,9 @@
-{% include 'Pages/Account.html' %}
+{#
+MyOpenMuWeb
+Copyright (c) MyOpenMuWeb contributors
+SPDX-License-Identifier: GPL-3.0-only
+https://github.com/bogdasari4/MyOpenMuWeb
+#}{% include 'Pages/Account.html' %}
 {% set teleport = page.account.teleport %}
 <div class="form-shell">
     <form method="post" name="teleport" action="{{ url('/account/teleport') }}" autocomplete="off">

@@ -1,4 +1,9 @@
-{% set wallet = attribute(page.account, 'myopenmuweb.wallet.account') %}
+{#
+MyOpenMuWeb
+Copyright (c) MyOpenMuWeb contributors
+SPDX-License-Identifier: GPL-3.0-only
+https://github.com/bogdasari4/MyOpenMuWeb
+#}{% set wallet = attribute(page.account, 'myopenmuweb.wallet.account') %}
 <div class="page-heading">
     <h1 class="title">{{ wallet.labels.title }}</h1>
     <span class="page-heading__meta">{{ wallet.labels.subtitle }}</span>
