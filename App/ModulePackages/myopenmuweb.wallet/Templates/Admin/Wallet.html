@@ -1,0 +1,240 @@
+{% extends '@system/Admin/Layout.html' %}
+{% set wallet = page.admin.wallet %}
+
+{% block title %}MyOpenMuWeb — {{ wallet.labels.title }}{% endblock %}
+{% block admin_title %}{{ wallet.labels.title }}{% endblock %}
+{% block admin_subtitle %}<p class="admin-muted mb-0">{{ wallet.labels.subtitle }}</p>{% endblock %}
+
+{% block admin_content %}
+{% if wallet.error %}<div class="alert alert-danger admin-alert">{{ wallet.error }}</div>{% endif %}
+
+<nav class="admin-tabs" aria-label="{{ wallet.labels.title }}">
+    <a class="admin-tab{% if wallet.section == 'currencies' %} active{% endif %}"{% if wallet.section == 'currencies' %} aria-current="page"{% endif %} href="{{ url(page.admin.basePath ~ '/wallet/currencies') }}">{{ wallet.labels.currencies }}</a>
+    <a class="admin-tab{% if wallet.section == 'balances' %} active{% endif %}"{% if wallet.section == 'balances' %} aria-current="page"{% endif %} href="{{ url(page.admin.basePath ~ '/wallet/balances') }}">{{ wallet.labels.balances }}</a>
+    <a class="admin-tab{% if wallet.section == 'history' %} active{% endif %}"{% if wallet.section == 'history' %} aria-current="page"{% endif %} href="{{ url(page.admin.basePath ~ '/wallet/history') }}">{{ wallet.labels.history }}</a>
+</nav>
+
+{% if wallet.section == 'currencies' %}
+<div class="admin-content-split">
+    <section class="admin-card admin-card-table">
+        <div class="admin-card-heading px-4 pt-4 mb-3">
+            <h2 class="admin-card-title mb-0">{{ wallet.labels.currencies }}</h2>
+        </div>
+        {% if wallet.data.currencies %}
+        <div class="table-responsive">
+            <table class="table admin-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>{{ wallet.labels.name }}</th>
+                        <th>{{ wallet.labels.symbol }}</th>
+                        <th>{{ wallet.labels.status }}</th>
+                        <th>{{ wallet.labels.usageBalances }}</th>
+                        <th>{{ wallet.labels.usageOperations }}</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for currency in wallet.data.currencies %}
+                    <tr>
+                        <td>
+                            <strong>{{ currency.name }}</strong>
+                            <div class="admin-muted admin-small">{{ currency.code }}</div>
+                        </td>
+                        <td>{{ currency.symbol ?: '—' }}</td>
+                        <td><span class="status-badge {% if currency.enabled %}status-enabled{% else %}status-disabled{% endif %}">{% if currency.enabled %}{{ wallet.labels.active }}{% else %}{{ wallet.labels.inactive }}{% endif %}</span></td>
+                        <td>{{ currency.balanceCount|format_number }}</td>
+                        <td>{{ currency.ledgerCount|format_number }}</td>
+                        <td class="text-end"><a class="btn btn-outline-dark btn-sm" href="{{ url(page.admin.basePath ~ '/wallet/currencies') }}?edit={{ currency.code }}">{{ wallet.labels.edit }}</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="admin-empty">
+            <strong>{{ wallet.labels.noCurrencies }}</strong>
+            <div class="admin-muted admin-small mt-1">{{ wallet.labels.noCurrenciesHint }}</div>
+        </div>
+        {% endif %}
+    </section>
+
+    <aside class="admin-card">
+        {% if wallet.data.selected %}
+            {% set selected = wallet.data.selected %}
+            <div class="admin-card-heading">
+                <h2 class="admin-card-title mb-0">{{ wallet.labels.editCurrency }}</h2>
+                <a class="btn btn-outline-secondary btn-sm" href="{{ url(page.admin.basePath ~ '/wallet/currencies') }}">{{ wallet.labels.cancel }}</a>
+            </div>
+            <form method="post" action="{{ url(page.admin.basePath ~ '/wallet/currencies') }}?edit={{ selected.code }}" class="admin-form-stack">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                <input type="hidden" name="action" value="update">
+                <input type="hidden" name="code" value="{{ selected.code }}">
+                <div>
+                    <label class="form-label">{{ wallet.labels.code }}</label>
+                    <input class="form-control" value="{{ selected.code }}" disabled>
+                </div>
+                <div>
+                    <label class="form-label">{{ wallet.labels.name }}</label>
+                    <input class="form-control" name="name" value="{{ selected.name }}" maxlength="64" required>
+                </div>
+                <div>
+                    <label class="form-label">{{ wallet.labels.symbol }}</label>
+                    <input class="form-control" name="symbol" value="{{ selected.symbol }}" maxlength="16">
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="enabled" id="wallet-enabled"{% if selected.enabled %} checked{% endif %}>
+                    <label class="form-check-label" for="wallet-enabled">{{ wallet.labels.enabled }}</label>
+                </div>
+                <button class="btn btn-dark" type="submit">{{ wallet.labels.save }}</button>
+            </form>
+            <dl class="admin-kv mt-4">
+                <div><dt>{{ wallet.labels.usageBalances }}</dt><dd>{{ selected.balanceCount|format_number }}</dd></div>
+                <div><dt>{{ wallet.labels.usageOperations }}</dt><dd>{{ selected.ledgerCount|format_number }}</dd></div>
+            </dl>
+            {% if not selected.enabled and selected.balanceCount == 0 and selected.ledgerCount == 0 %}
+            <form method="post" action="{{ url(page.admin.basePath ~ '/wallet/currencies') }}?edit={{ selected.code }}" class="mt-4 pt-3 border-top">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="code" value="{{ selected.code }}">
+                <button class="btn btn-outline-danger btn-sm" type="submit">{{ wallet.labels.delete }}</button>
+            </form>
+            {% endif %}
+        {% else %}
+            <h2 class="admin-card-title">{{ wallet.labels.newCurrency }}</h2>
+            <form method="post" action="{{ url(page.admin.basePath ~ '/wallet/currencies') }}" class="admin-form-stack">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                <input type="hidden" name="action" value="create">
+                <div>
+                    <label class="form-label">{{ wallet.labels.code }}</label>
+                    <input class="form-control" name="code" maxlength="32" pattern="[a-z][a-z0-9_]{0,31}" required>
+                </div>
+                <div>
+                    <label class="form-label">{{ wallet.labels.name }}</label>
+                    <input class="form-control" name="name" maxlength="64" required>
+                </div>
+                <div>
+                    <label class="form-label">{{ wallet.labels.symbol }}</label>
+                    <input class="form-control" name="symbol" maxlength="16">
+                </div>
+                <button class="btn btn-dark" type="submit">{{ wallet.labels.createButton }}</button>
+            </form>
+        {% endif %}
+    </aside>
+</div>
+
+{% elseif wallet.section == 'balances' %}
+<section class="admin-card admin-section-card mt-0">
+    <h2 class="admin-card-title">{{ wallet.labels.findAccount }}</h2>
+    <form method="get" action="{{ url(page.admin.basePath ~ '/wallet/balances') }}" class="admin-toolbar">
+        <div class="flex-grow-1">
+            <label class="form-label visually-hidden">{{ wallet.labels.account }}</label>
+            <input class="form-control" name="login" value="{{ wallet.data.login }}" placeholder="{{ wallet.labels.account }}" required>
+        </div>
+        <button class="btn btn-dark" type="submit">{{ wallet.labels.find }}</button>
+    </form>
+    {% if wallet.data.login and not wallet.data.account %}<p class="admin-error-text mt-3 mb-0">{{ wallet.labels.accountNotFound }}</p>{% endif %}
+</section>
+
+{% if wallet.data.account %}
+<section class="admin-card admin-section-card">
+    <div class="admin-card-heading">
+        <div>
+            <h2 class="admin-card-title mb-1">{{ wallet.data.account.login_name }}</h2>
+            <div class="admin-muted admin-small">{{ wallet.data.account.id }}</div>
+        </div>
+    </div>
+    {% if wallet.data.balances %}
+    <div class="admin-metrics">
+        {% for balance in wallet.data.balances %}
+        <div>
+            <strong>{{ balance.balance|format_number }}{% if balance.symbol %} {{ balance.symbol }}{% endif %}</strong>
+            <span>{{ balance.name }}{% if not balance.enabled %} · {{ wallet.labels.inactive }}{% endif %}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="admin-empty">{{ wallet.labels.noCurrencies }}</div>
+    {% endif %}
+</section>
+
+<section class="admin-card admin-section-card">
+    <h2 class="admin-card-title">{{ wallet.labels.adjust }}</h2>
+    {% if wallet.data.currencies %}
+    <form method="post" action="{{ url(page.admin.basePath ~ '/wallet/balances') }}" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="adjust">
+        <input type="hidden" name="login" value="{{ wallet.data.account.login_name }}">
+        <input type="hidden" name="reference" value="{{ wallet.data.reference }}">
+        <div class="admin-field-grid">
+            <div>
+                <label class="form-label">{{ wallet.labels.currency }}</label>
+                <select class="form-select" name="currency" required>{% for currency in wallet.data.currencies %}<option value="{{ currency.code }}">{{ currency.name }}</option>{% endfor %}</select>
+            </div>
+            <div>
+                <label class="form-label">{{ wallet.labels.operation }}</label>
+                <select class="form-select" name="direction"><option value="credit">{{ wallet.labels.credit }}</option><option value="debit">{{ wallet.labels.debit }}</option></select>
+            </div>
+            <div>
+                <label class="form-label">{{ wallet.labels.amount }}</label>
+                <input class="form-control" type="number" name="amount" min="1" step="1" required>
+            </div>
+        </div>
+        <div>
+            <label class="form-label">{{ wallet.labels.reason }}</label>
+            <input class="form-control" name="reason" maxlength="255" required>
+        </div>
+        <div><button class="btn btn-dark" type="submit">{{ wallet.labels.execute }}</button></div>
+    </form>
+    {% else %}
+    <div class="admin-empty">{{ wallet.labels.noActiveCurrencies }}</div>
+    {% endif %}
+</section>
+{% endif %}
+
+{% else %}
+<section class="admin-card admin-section-card mt-0">
+    <h2 class="admin-card-title">{{ wallet.labels.filters }}</h2>
+    <form method="get" action="{{ url(page.admin.basePath ~ '/wallet/history') }}" class="row g-2 align-items-end">
+        <div class="col-lg-3 col-md-6"><label class="form-label admin-small">{{ wallet.labels.account }}</label><input class="form-control" name="login" value="{{ wallet.data.filters.login }}"></div>
+        <div class="col-lg-2 col-md-6"><label class="form-label admin-small">{{ wallet.labels.currency }}</label><select class="form-select" name="currency"><option value="">{{ wallet.labels.allCurrencies }}</option>{% for currency in wallet.data.currencies %}<option value="{{ currency.code }}"{% if wallet.data.filters.currency == currency.code %} selected{% endif %}>{{ currency.name }}</option>{% endfor %}</select></div>
+        <div class="col-lg-2 col-md-6"><label class="form-label admin-small">{{ wallet.labels.source }}</label><input class="form-control" name="source" value="{{ wallet.data.filters.source }}"></div>
+        <div class="col-lg-3 col-md-6"><label class="form-label admin-small">{{ wallet.labels.reference }}</label><input class="form-control" name="reference" value="{{ wallet.data.filters.reference }}"></div>
+        <div class="col-lg-2 col-md-12 d-flex gap-2">
+            <button class="btn btn-dark flex-grow-1" type="submit">{{ wallet.labels.filter }}</button>
+            {% if wallet.data.hasFilters %}<a class="btn btn-outline-secondary" href="{{ url(page.admin.basePath ~ '/wallet/history') }}">{{ wallet.labels.reset }}</a>{% endif %}
+        </div>
+    </form>
+    {% if wallet.data.accountMissing %}<p class="admin-error-text mt-3 mb-0">{{ wallet.labels.accountNotFound }}</p>{% endif %}
+</section>
+
+<section class="admin-card admin-card-table admin-section-card">
+    <div class="table-responsive">
+        <table class="table admin-table align-middle mb-0">
+            <thead><tr><th>{{ wallet.labels.date }}</th><th>{{ wallet.labels.account }}</th><th>{{ wallet.labels.currency }}</th><th>{{ wallet.labels.change }}</th><th>{{ wallet.labels.balance }}</th><th>{{ wallet.labels.source }}</th><th>{{ wallet.labels.reference }}</th></tr></thead>
+            <tbody>
+            {% for row in wallet.data.rows %}
+                <tr>
+                    <td>{{ row.createdAt }}</td>
+                    <td>{{ row.login }}</td>
+                    <td><strong>{{ row.currencyName }}</strong><div class="admin-muted admin-small">{{ row.currency }}</div></td>
+                    <td>{% if row.amount > 0 %}+{% endif %}{{ row.amount|format_number }}{% if row.currencySymbol %} {{ row.currencySymbol }}{% endif %}</td>
+                    <td>{{ row.balanceAfter|format_number }}{% if row.currencySymbol %} {{ row.currencySymbol }}{% endif %}</td>
+                    <td>{{ row.source }}{% if row.reason %}<div class="admin-muted admin-small">{{ row.reason }}</div>{% endif %}</td>
+                    <td class="admin-small">{{ row.reference }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7"><div class="admin-empty">{{ wallet.labels.noOperations }}</div></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if wallet.data.pagination.hasPrevious or wallet.data.pagination.hasNext %}
+    <div class="admin-pagination">
+        <div>{% if wallet.data.pagination.hasPrevious %}<a class="btn btn-outline-dark btn-sm" href="{{ url(page.admin.basePath ~ '/wallet/history') }}{{ wallet.data.pagination.previousQuery }}">{{ wallet.labels.previous }}</a>{% endif %}</div>
+        <div class="admin-muted admin-small">{{ wallet.labels.pageNumber }} {{ wallet.data.page }}</div>
+        <div>{% if wallet.data.pagination.hasNext %}<a class="btn btn-outline-dark btn-sm" href="{{ url(page.admin.basePath ~ '/wallet/history') }}{{ wallet.data.pagination.nextQuery }}">{{ wallet.labels.next }}</a>{% endif %}</div>
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}

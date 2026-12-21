@@ -1,67 +1,45 @@
 <?php
-/**
- * MyOpenMuWeb
- * @see https://github.com/bogdasari4/MyOpenMuWeb
- */
+
+declare(strict_types=1);
 
 namespace App\Pages;
 
 use App\Alert;
 use App\Core\Adapter\PageAdapter;
-use App\Core\Component\{FormattedGet, RedirectTo};
 
-/**
- * Page for account management and menu provision.
- * 
- * @author Bogdan Reva <tip-bodya@yandex.com>
- */
 final class Account extends PageAdapter
 {
-
-    use FormattedGet, RedirectTo;
-
-    /**
-     * The public function `getInfo()` provides data for rendering pages.
-     * @return array
-     * We return an array of data.
-     */
     public function getInfo(): array
     {
-        return $this->setInfo();
-    }
+        $this->requireUser('/');
+        $subpage = $this->route->route->subPageName ?? 'information';
 
-    /**
-     * The private function `setInfo()` collects information into a data array.
-     * @return array
-     * We return an array of data.
-     */
-    private function setInfo(): array
-    {
-        if (!isset($this->session->user))
-            $this->redirectTo();
-
-        $subpageName = $this->formattedGet('subpage', 'information');
-
-        $data['text'] = @__LANG['body']['page']['account'][$subpageName];
-
-        foreach ($this->app->menucontroller->account as $keyType => $type) {
-            if (array_key_exists($subpageName, $type)) {
-                if ($keyType == 'character' && !isset($this->session->character)) {
-                    throw new Alert(0x3c9, 'info');
-                }
-
-                foreach ($type as $keyValue => $value) {
-                    $data['nav'][$keyValue] = [
-                        'active' => $subpageName == $keyValue ? 'active' : '',
-                        'link' => $value['link'],
-                        'name' => (isset($value['name']) && $value['name'] != '') ? $value['name'] : __LANG['body']['block']['accountMenu']['nav'][$keyType][$keyValue]
-                    ];
-                }
-                break;
+        foreach ($this->app->menus->groups('account', true) as $group => $items) {
+            if (!isset($items[$subpage])) {
+                continue;
             }
+
+            $section = substr($group, strlen('account.'));
+            if ($section === 'character' && !$this->app->session->hasSelectedCharacter()) {
+                throw new Alert(0x3c9, 'info');
+            }
+
+            $nav = [];
+            foreach ($items as $id => $item) {
+                $nav[$id] = [
+                    'active' => $subpage === $id ? 'active' : '',
+                    'link' => $item['link'],
+                    'name' => ($item['name'] ?? null)
+                        ?: $this->text('body.block.accountMenu.nav.' . $section . '.' . $id, ''),
+                ];
+            }
+
+            return [
+                'text' => $this->text('body.page.account.' . $subpage, []),
+                'nav' => $nav,
+            ];
         }
 
-        return $data;
+        throw new \LogicException('Account route has no matching menu item: ' . $subpage);
     }
 }
-?>

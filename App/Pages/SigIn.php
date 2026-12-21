@@ -1,67 +1,79 @@
 <?php
-/**
- * MyOpenMuWeb
- * @see https://github.com/bogdasari4/MyOpenMuWeb
- */
+
+declare(strict_types=1);
 
 namespace App\Pages;
 
 use App\Alert;
 use App\Core\Adapter\PageAdapter;
-use App\Core\Component\{RedirectTo, Validations};
+use App\Core\Component\Validations;
+use App\Core\Http\HttpException;
 
-/**
- * User login page.
- * 
- * @author Bogdan Reva <tip-bodya@yandex.com>
- */
 final class SigIn extends PageAdapter
 {
-    use RedirectTo, Validations;
+    use Validations;
 
-    /**
-     * The public function `getInfo()` provides data for rendering pages.
-     * @return array
-     * We return an array of data.
-     */
     public function getInfo(): array
     {
-        return $this->setInfo();
-    }
+        if ($this->app->session->hasUser()) {
+            $this->redirect('/');
+        }
 
-    /**
-     * The private function `setInfo()` collects information into a data array.
-     * @return array
-     * We return an array of data.
-     */
-    private function setInfo(): array
-    {
-        if (isset($this->session->user))
-            $this->redirectTo();
+        $config = ['validator' => $this->app->config->get('security')['validation']['signin']];
+        $data = [
+            'text' => $this->text('body.page.sigin', []),
+            'config' => $config,
+        ];
+        if (!$this->app->request->isMethod('POST')) {
+            return $data;
+        }
 
+        $credentials = $this->app->request->postArray('sigin');
+        $credentials = $credentials === null
+            ? null
+            : $this->requireStringFields($credentials, ['loginName', 'password']);
+        if ($credentials === null) {
+            throw new Alert(0x2ee, 'warning', '/sigin');
+        }
 
-        $data['text'] = __LANG['body']['page']['sigin'];
-        $data['config'] = $this->config;
-
-        if (isset($_POST['sigin'])) {
-            $sigin = $_POST['sigin'];
-
-            foreach ($sigin as $key => $value) {
-                if (!$this->validateRegularExpression($value) || !$this->validateStringLength($value, $this->config['validator'][$key]['minLength'], $this->config['validator'][$key]['maxLength'])) {
-                    throw new Alert(0x2ee, 'warning', '/sigin');
-                }
+        foreach (['loginName', 'password'] as $field) {
+            $validator = $config['validator'][$field];
+            if (!$this->validateRegularExpression($credentials[$field])
+                || !$this->validateStringLength($credentials[$field], $validator['minLength'], $validator['maxLength'])) {
+                throw new Alert(0x2ee, 'warning', '/sigin');
             }
+        }
 
-            if ($this->readyQueries()->auth()->authorization($sigin)) {
-                throw new Alert(0x2f5, 'success', '/account');
-            }
+        $rate = $this->app->config->get('security')['rateLimit']['signin'];
+        $ip = $this->app->request->clientIp();
+        $retryAfter = $this->app->rateLimiter->consume(
+            'signin.ip',
+            $ip,
+            (int) $rate['ipLimit'],
+            (int) $rate['window']
+        );
+        if ($retryAfter > 0) {
+            throw new HttpException(429, $this->app->translator->alert(0x429), ['Retry-After' => (string) $retryAfter]);
+        }
 
+        $account = strtolower($credentials['loginName']);
+        $retryAfter = $this->app->rateLimiter->consume(
+            'signin.account',
+            $account,
+            (int) $rate['accountLimit'],
+            (int) $rate['window']
+        );
+        if ($retryAfter > 0) {
+            throw new HttpException(429, $this->app->translator->alert(0x429), ['Retry-After' => (string) $retryAfter]);
+        }
+
+        $user = $this->app->auth->authenticate($credentials['loginName'], $credentials['password']);
+        if ($user === false) {
             throw new Alert(0x1ac, 'warning', '/sigin');
         }
 
-        return $data;
+        $this->app->rateLimiter->reset('signin.account', $account);
+        $this->app->session->setUser($user);
+        throw new Alert(0x2f5, 'success', '/account');
     }
-
 }
-
-?>

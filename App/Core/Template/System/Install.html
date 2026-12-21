@@ -1,0 +1,213 @@
+{% extends '@system/Layout.html' %}
+
+{% set text = page.install.text %}
+{% block title %}{{ text.title }}{% endblock %}
+{% block shell_class %}install-shell{% endblock %}
+{% block subtitle %}<p class="text-secondary mb-0">{{ text.subtitle }}</p>{% endblock %}
+
+{% block content %}
+    {% set step = page.install.step %}
+
+    {% if step != 'language' %}
+        {% set stepNumber = step == 'requirements' ? 1 : (step == 'database' ? 2 : (step == 'server-api' ? 3 : 4)) %}
+        <div class="d-flex justify-content-between align-items-start mb-3 px-2">
+            {% for number, label in {1:text.steps.requirements,2:text.steps.database,3:text.steps.api,4:text.steps.complete} %}
+                <div class="text-center flex-fill">
+                    <span class="step-dot {{ number <= stepNumber ? 'active' : '' }}">{{ number }}</span>
+                    <div class="small mt-1 text-secondary">{{ label }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if page.install.error is defined %}
+        <div class="alert alert-danger" role="alert">{{ page.install.error }}</div>
+    {% endif %}
+    {% if page.install.success is defined %}
+        <div class="alert alert-success" role="alert">{{ page.install.success }}</div>
+    {% endif %}
+
+    {% if step == 'language' %}
+        <h2 class="h4">{{ text.language.title }}</h2>
+        <p class="text-secondary">{{ text.language.description }}</p>
+        <div class="d-grid gap-2">
+            {% for language in page.install.languages %}
+                <form method="post" action="{{ url('/install/language') }}">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                    <input type="hidden" name="language" value="{{ language.code }}">
+                    <button type="submit" class="btn {{ language.code == page.install.languageCode ? 'btn-dark' : 'btn-outline-dark' }} w-100 d-flex justify-content-between align-items-center">
+                        <span>{{ language.name }}</span>
+                        <span class="small">{{ language.html|upper }}</span>
+                    </button>
+                </form>
+            {% endfor %}
+        </div>
+
+    {% elseif step == 'requirements' %}
+        <h2 class="h4">{{ text.requirements.title }}</h2>
+        <p class="text-secondary">{{ text.requirements.description }}</p>
+        <div class="list-group mb-4">
+            {% for requirement in page.install.requirements %}
+                <div class="list-group-item d-flex justify-content-between gap-3">
+                    <span>{{ requirement.label }}</span>
+                    <span class="fw-semibold {{ requirement.passed ? 'requirement-ok' : 'requirement-fail' }}">
+                        {{ requirement.passed ? text.common.ok : text.common.fail }} · {{ requirement.detail }}
+                    </span>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="d-flex gap-2">
+            <form method="post" action="{{ url('/install/requirements') }}" class="flex-fill">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                <input type="hidden" name="action" value="test">
+                <button type="submit" class="btn btn-outline-dark w-100">{{ text.common.test }}</button>
+            </form>
+            {% if page.install.canContinue %}
+                <form method="post" action="{{ url('/install/requirements') }}" class="flex-fill">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="continue">
+                    <button type="submit" class="btn btn-dark w-100">{{ text.common.continue }}</button>
+                </form>
+            {% endif %}
+        </div>
+
+    {% elseif step == 'database' %}
+        <h2 class="h4">{{ text.database.title }}</h2>
+        <p class="text-secondary">{{ text.database.description }}</p>
+
+        {% if page.install.verified %}
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label class="form-label">{{ text.database.host }}</label>
+                    <div class="form-control bg-light">{{ page.install.values.host }}</div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">{{ text.database.port }}</label>
+                    <div class="form-control bg-light">{{ page.install.values.port }}</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">{{ text.database.database }}</label>
+                    <div class="form-control bg-light">{{ page.install.values.dbname }}</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">{{ text.database.user }}</label>
+                    <div class="form-control bg-light">{{ page.install.values.user }}</div>
+                </div>
+                <div class="col-12"><div class="form-text">{{ text.database.passwordStored }}</div></div>
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <a class="btn btn-outline-secondary flex-fill" href="{{ url('/install/requirements') }}">{{ text.common.back }}</a>
+                <form method="post" action="{{ url('/install/database') }}" class="flex-fill">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="edit">
+                    <button type="submit" class="btn btn-outline-dark w-100">{{ text.common.edit }}</button>
+                </form>
+                <form method="post" action="{{ url('/install/database') }}" class="flex-fill">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="continue">
+                    <button type="submit" class="btn btn-dark w-100">{{ text.common.continue }}</button>
+                </form>
+            </div>
+        {% else %}
+            <form method="post" action="{{ url('/install/database') }}" autocomplete="off">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                <input type="hidden" name="action" value="test">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label" for="db-host">{{ text.database.host }}</label>
+                        <input class="form-control" id="db-host" name="host" value="{{ page.install.values.host }}" required maxlength="255">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="db-port">{{ text.database.port }}</label>
+                        <input class="form-control" id="db-port" name="port" type="number" min="1" max="65535" value="{{ page.install.values.port }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="db-name">{{ text.database.database }}</label>
+                        <input class="form-control" id="db-name" name="dbname" value="{{ page.install.values.dbname }}" required maxlength="255">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="db-user">{{ text.database.user }}</label>
+                        <input class="form-control" id="db-user" name="user" value="{{ page.install.values.user }}" required maxlength="255">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="db-password">{{ text.database.password }}</label>
+                        <input class="form-control" id="db-password" name="password" type="password" maxlength="1024" autocomplete="new-password">
+                    </div>
+                </div>
+                <div class="d-flex gap-2 mt-4">
+                    <a class="btn btn-outline-secondary flex-fill" href="{{ url('/install/requirements') }}">{{ text.common.back }}</a>
+                    <button type="submit" class="btn btn-dark flex-fill">{{ text.database.testConnection }}</button>
+                </div>
+            </form>
+        {% endif %}
+
+    {% elseif step == 'server-api' %}
+        <h2 class="h4">{{ text.api.title }}</h2>
+        <p class="text-secondary">{{ text.api.description }}</p>
+
+        {% if page.install.verified %}
+            <div class="mb-3">
+                <label class="form-label">{{ text.api.apiUrl }}</label>
+                <div class="form-control bg-light">{{ page.install.values.baseUrl }}</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">{{ text.api.gameHost }}</label>
+                <div class="form-control bg-light">{{ page.install.values.gameServerHost }}</div>
+            </div>
+            <div class="form-text">{{ text.api.keyStored }}</div>
+            <div class="d-flex gap-2 mt-4">
+                <a class="btn btn-outline-secondary flex-fill" href="{{ url('/install/database') }}">{{ text.common.back }}</a>
+                <form method="post" action="{{ url('/install/server-api') }}" class="flex-fill">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="edit">
+                    <button type="submit" class="btn btn-outline-dark w-100">{{ text.common.edit }}</button>
+                </form>
+                <form method="post" action="{{ url('/install/server-api') }}" class="flex-fill">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="install">
+                    <button type="submit" class="btn btn-dark w-100">{{ text.common.install }}</button>
+                </form>
+            </div>
+        {% else %}
+            <form method="post" action="{{ url('/install/server-api') }}" autocomplete="off">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                <input type="hidden" name="action" value="test">
+                <div class="mb-3">
+                    <label class="form-label" for="api-url">{{ text.api.apiUrl }}</label>
+                    <input class="form-control" id="api-url" name="baseUrl" type="url" value="{{ page.install.values.baseUrl }}" placeholder="https://openmu.example.com" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="api-key">{{ text.api.apiKey }}</label>
+                    <input class="form-control" id="api-key" name="apiKey" type="password" minlength="32" maxlength="512" required autocomplete="new-password">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="game-host">{{ text.api.gameHost }}</label>
+                    <input class="form-control" id="game-host" name="gameServerHost" value="{{ page.install.values.gameServerHost }}" placeholder="192.168.1.10" required maxlength="255">
+                </div>
+                <div class="d-flex gap-2 mt-4">
+                    <a class="btn btn-outline-secondary flex-fill" href="{{ url('/install/database') }}">{{ text.common.back }}</a>
+                    <button type="submit" class="btn btn-dark flex-fill">{{ text.api.testApi }}</button>
+                </div>
+            </form>
+        {% endif %}
+
+    {% elseif step == 'complete' %}
+        <div class="text-center">
+            <div class="display-6 mb-3">✓</div>
+            <h2 class="h4">{{ text.complete.title }}</h2>
+            <p class="text-secondary">{{ text.complete.description }}</p>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ text.complete.adminAddress }}</label>
+            <div class="form-control bg-light"><a href="{{ url(page.install.adminPath) }}">{{ url(page.install.adminPath) }}</a></div>
+        </div>
+        <div class="mb-4">
+            <label class="form-label">{{ text.complete.adminToken }}</label>
+            <div class="form-control bg-light"><code class="token">{{ page.install.token }}</code></div>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-dark flex-fill" href="{{ url('/') }}">{{ text.complete.goSite }}</a>
+            <a class="btn btn-dark flex-fill" href="{{ url(page.install.adminPath) }}">{{ text.complete.goAdmin }}</a>
+        </div>
+    {% endif %}
+{% endblock %}

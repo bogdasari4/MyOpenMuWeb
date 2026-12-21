@@ -1,0 +1,15 @@
+{% include 'Pages/Account.html' %}
+{% set teleport = page.account.teleport %}
+<div class="form-shell">
+    <form method="post" name="teleport" action="{{ url('/account/teleport') }}" autocomplete="off">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="mb-3">
+            <select class="form-select" name="teleport[warp]" required>
+                {% for destination in teleport.destination %}
+                    <option value="{{ destination.id }}">{{ destination.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-actions"><button class="btn btn-secondary" type="submit">{{ page.account.text.form.button.submit }}</button></div>
+    </form>
+</div>

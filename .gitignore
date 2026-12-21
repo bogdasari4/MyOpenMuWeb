@@ -31,3 +31,15 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/windows
+
+# Installation-generated runtime configuration
+/Storage/runtime.json
+
+# Composer-generated dependencies
+/App/Package/
+
+# Private deployment files
+/.env
+/.env.*
+!/.env.example
+/Storage/*.lock

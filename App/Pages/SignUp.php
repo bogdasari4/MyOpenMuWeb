@@ -1,72 +1,66 @@
 <?php
-/**
- * MyOpenMuWeb
- * @see https://github.com/bogdasari4/MyOpenMuWeb
- */
+
+declare(strict_types=1);
 
 namespace App\Pages;
 
 use App\Alert;
 use App\Core\Adapter\PageAdapter;
-use App\Core\Component\{RedirectTo, Validations};
+use App\Core\Component\Validations;
+use App\Core\Http\HttpException;
 
-/**
- * Registration processing page.
- * 
- * @author Bogdan Reva <tip-bodya@yandex.com>
- */
 final class SignUp extends PageAdapter
 {
+    use Validations;
 
-    use RedirectTo, Validations;
-
-    /**
-     * The public function `getInfo()` provides data for rendering pages.
-     * @return array
-     * We return an array of data.
-     */
     public function getInfo(): array
     {
-        return $this->setInfo();
-    }
+        if ($this->app->session->hasUser()) {
+            $this->redirect('/');
+        }
 
-    /**
-     * The private function `setInfo()` collects information into a data array.
-     * @return array
-     * We return an array of data.
-     */
-    private function setInfo(): array
-    {
-        if (isset($this->session->user))
-            $this->redirectTo();
+        $config = ['validator' => $this->app->config->get('security')['validation']['signup']];
+        $data = [
+            'text' => $this->text('body.page.signup', []),
+            'config' => $config,
+        ];
+        if (!$this->app->request->isMethod('POST')) {
+            return $data;
+        }
 
-        $data['text'] = __LANG['body']['page']['signup'];
-        $data['config'] = $this->config;
+        $registration = $this->app->request->postArray('signup');
+        $registration = $registration === null
+            ? null
+            : $this->requireStringFields($registration, ['loginName', 'password', 'email']);
+        if ($registration === null) {
+            throw new Alert(0x2f2, 'warning', '/signup');
+        }
 
-        if (isset($_POST['signup'])) {
-            $signup = $_POST['signup'];
-
-            foreach ($signup as $key => $value) {
-                if($key == 'email') {
-                    if (!$this->validateEmail($signup['email']) || !$this->validateStringLength($value, $this->config['validator'][$key]['minLength'], $this->config['validator'][$key]['maxLength']))
-                        throw new Alert(0x2f2, 'warning', '/signup');
-                    continue;
-                }
-
-                if (!$this->validateRegularExpression($value) || !$this->validateStringLength($value, $this->config['validator'][$key]['minLength'], $this->config['validator'][$key]['maxLength'])) {
-                    throw new Alert(0x2f2, 'warning', '/signup');
-                }
+        foreach (['loginName', 'password'] as $field) {
+            $validator = $config['validator'][$field];
+            if (!$this->validateRegularExpression($registration[$field])
+                || !$this->validateStringLength($registration[$field], $validator['minLength'], $validator['maxLength'])) {
+                throw new Alert(0x2f2, 'warning', '/signup');
             }
+        }
 
-            if ($this->readyQueries()->auth()->createAccount($signup)) {
-                throw new Alert(0x291, 'success', '/');
-            }
+        $emailValidator = $config['validator']['email'];
+        if (!$this->validateEmail($registration['email'])
+            || !$this->validateStringLength($registration['email'], $emailValidator['minLength'], $emailValidator['maxLength'])) {
+            throw new Alert(0x2f2, 'warning', '/signup');
+        }
 
+        $rate = $this->app->config->get('security')['rateLimit']['signup'];
+        $ip = $this->app->request->clientIp();
+        $retryAfter = $this->app->rateLimiter->consume('signup', $ip, (int) $rate['limit'], (int) $rate['window']);
+        if ($retryAfter > 0) {
+            throw new HttpException(429, $this->app->translator->alert(0x429), ['Retry-After' => (string) $retryAfter]);
+        }
+
+        if (!$this->app->auth->register($registration['loginName'], $registration['password'], $registration['email'])) {
             throw new Alert(0x32b, 'info', '/signup');
         }
 
-        return $data;
+        throw new Alert(0x291, 'success', '/');
     }
 }
-
-?>

@@ -1,0 +1,30 @@
+{% include 'Pages/Ranking.html' %}
+{% set ranking = page.ranking %}
+<div class="table-scroll">
+    <table class="table table-striped theme-table">
+        <thead>
+            <tr>
+                <th scope="col">{{ ranking.text.table.rank }}</th>
+                <th scope="col">{{ ranking.text.table.name }}</th>
+                <th scope="col">{{ ranking.text.table.score }}</th>
+                <th scope="col">{{ ranking.text.table.members }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for guild in ranking.guild %}
+                <tr class="ranking">
+                    <td class="text-center rank">{{ guild.rank }}.</td>
+                    <td>
+                        <a href="{{ url('/guild/' ~ (guild.name|url_encode)) }}" class="theme-link">
+                            <img src="{{ url('/api/guildmark') }}?data={{ guild.logo|url_encode }}" width="16" height="16" alt=""> {{ guild.name }}
+                        </a>
+                    </td>
+                    <td>{{ guild.score }}</td>
+                    <td>{{ guild.guildmember }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" class="text-center theme-empty">{{ ranking.text.table.empty }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

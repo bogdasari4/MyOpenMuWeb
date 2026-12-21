@@ -1,0 +1,144 @@
+{% extends '@system/Admin/Layout.html' %}
+{% set t = page.admin.settings.text %}
+{% set section = page.admin.settings.section %}
+
+{% block title %}MyOpenMuWeb — {{ t.titles[section] }}{% endblock %}
+{% block admin_title %}{{ t.titles[section] }}{% endblock %}
+{% block admin_subtitle %}<p class="admin-muted mb-0">{{ t.subtitle }}</p>{% endblock %}
+
+{% block admin_content %}
+{% if page.admin.settings.error %}
+    <div class="alert alert-danger admin-alert" role="alert">{{ page.admin.settings.error }}</div>
+{% endif %}
+
+{% if section == 'general' %}
+<section class="admin-card admin-form-card">
+    <h2 class="admin-card-title">MyOpenMuWeb</h2>
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div>
+            <label class="form-label" for="settings-template">{{ t.general.theme }}</label>
+            <select class="form-select" id="settings-template" name="template" required>
+                {% for template in page.admin.settings.data.templates %}
+                    <option value="{{ template }}"{% if template == page.admin.settings.data.template %} selected{% endif %}>{{ template }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="form-label" for="settings-timezone">{{ t.general.timezone }}</label>
+            <input class="form-control" id="settings-timezone" type="text" name="timezone" value="{{ page.admin.settings.data.timezone }}" maxlength="64" required>
+            <div class="form-text">{{ t.general.timezoneHelp }}</div>
+        </div>
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+</section>
+{% endif %}
+
+{% if section == 'openmu' %}
+<section class="admin-card admin-form-card">
+    <h2 class="admin-card-title">OpenMU</h2>
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div>
+            <label class="form-label" for="settings-openmu-url">{{ t.openmu.apiUrl }}</label>
+            <input class="form-control" id="settings-openmu-url" type="url" name="baseUrl" value="{{ page.admin.settings.data.baseUrl }}" maxlength="2048" required>
+        </div>
+        <div>
+            <label class="form-label" for="settings-openmu-key">{{ t.openmu.newToken }}</label>
+            <input class="form-control font-monospace" id="settings-openmu-key" type="password" name="apiKey" value="" autocomplete="new-password" maxlength="512">
+            <div class="form-text">{{ t.openmu.tokenHelp }}</div>
+        </div>
+        <div>
+            <label class="form-label" for="settings-game-host">{{ t.openmu.gameHost }}</label>
+            <input class="form-control" id="settings-game-host" type="text" name="gameServerHost" value="{{ page.admin.settings.data.gameServerHost }}" maxlength="255" required>
+        </div>
+        <div><button class="btn btn-dark" type="submit">{{ t.openmu.save }}</button></div>
+    </form>
+</section>
+{% endif %}
+
+{% if section == 'blocks' %}
+<section class="admin-card admin-form-card">
+    <h2 class="admin-card-title">{{ t.blocks.behavior }}</h2>
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="blocks">
+        <div class="admin-checkbox-grid">
+            <label class="form-check"><input class="form-check-input" type="checkbox" name="accountMenu"{% if page.admin.settings.data.accountMenu %} checked{% endif %}><span class="form-check-label">{{ t.blocks.accountMenu }}</span></label>
+            <label class="form-check"><input class="form-check-input" type="checkbox" name="serverInfo"{% if page.admin.settings.data.serverInfo %} checked{% endif %}><span class="form-check-label">{{ t.blocks.serverInfo }}</span></label>
+            <label class="form-check"><input class="form-check-input" type="checkbox" name="siginForm"{% if page.admin.settings.data.siginForm %} checked{% endif %}><span class="form-check-label">{{ t.blocks.siginForm }}</span></label>
+            <label class="form-check"><input class="form-check-input" type="checkbox" name="rankingInfo"{% if page.admin.settings.data.rankingInfo %} checked{% endif %}><span class="form-check-label">{{ t.blocks.rankingInfo }}</span></label>
+        </div>
+        <div>
+            <label class="form-label" for="settings-ranking-info-rows">{{ t.blocks.rankingRows }}</label>
+            <input class="form-control" id="settings-ranking-info-rows" type="number" min="1" name="rankingInfoRows" value="{{ page.admin.settings.data.rankingInfoRows }}" required>
+        </div>
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+</section>
+
+<section class="admin-card admin-form-card">
+    <h2 class="admin-card-title">{{ t.blocks.serverCache }}</h2>
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="cache-serverInfo">
+        <label class="form-check"><input class="form-check-input" type="checkbox" name="inherit" value="1"{% if page.admin.settings.data.serverInfoCache.inherit %} checked{% endif %}><span class="form-check-label">{{ t.common.inherit }}</span></label>
+        <div><label class="form-label" for="settings-server-cache">{{ t.blocks.lifetime }}</label><input class="form-control" id="settings-server-cache" type="number" min="0" name="lifetime" value="{{ page.admin.settings.data.serverInfoCache.lifetime }}" required><div class="form-text">{{ t.common.defaultValue }} {{ page.admin.settings.data.serverInfoCache.defaultLifetime }} {{ t.common.seconds }}</div></div>
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+</section>
+
+<section class="admin-card admin-form-card">
+    <h2 class="admin-card-title">{{ t.blocks.rankingCache }}</h2>
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="cache-rankingInfo">
+        <label class="form-check"><input class="form-check-input" type="checkbox" name="inherit" value="1"{% if page.admin.settings.data.rankingInfoCache.inherit %} checked{% endif %}><span class="form-check-label">{{ t.common.inherit }}</span></label>
+        <div><label class="form-label" for="settings-ranking-cache">{{ t.blocks.lifetime }}</label><input class="form-control" id="settings-ranking-cache" type="number" min="0" name="lifetime" value="{{ page.admin.settings.data.rankingInfoCache.lifetime }}" required><div class="form-text">{{ t.common.defaultValue }} {{ page.admin.settings.data.rankingInfoCache.defaultLifetime }} {{ t.common.seconds }}</div></div>
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+</section>
+{% endif %}
+
+{% if section == 'cache' %}
+<section class="admin-card admin-form-card">
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="save">
+        <div><label class="form-label" for="settings-cache-lifetime">{{ t.cache.lifetime }}</label><input class="form-control" id="settings-cache-lifetime" type="number" min="0" name="defaultLifetime" value="{{ page.admin.settings.data.defaultLifetime }}" required><div class="form-text">{{ t.cache.lifetimeHelp }}</div></div>
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+</section>
+<section class="admin-card admin-section-card">
+    <h2 class="admin-card-title">{{ t.cache.maintenance }}</h2>
+    <div class="d-flex flex-wrap gap-2">
+        <form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="prune"><button class="btn btn-dark" type="submit">{{ t.cache.prune }}</button></form>
+        <form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="clear"><button class="btn btn-danger" type="submit">{{ t.cache.clear }}</button></form>
+    </div>
+</section>
+{% endif %}
+
+{% if section == 'languages' %}
+<section class="admin-card admin-form-card">
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div><label class="form-label" for="settings-language">{{ t.languages.default }}</label><select class="form-select" id="settings-language" name="language" required>{% for language in page.admin.settings.data.available %}<option value="{{ language.code }}"{% if language.code == page.admin.settings.data.default %} selected{% endif %}>{{ language.name }} ({{ language.code }})</option>{% endfor %}</select></div>
+        <div><label class="form-label" for="settings-language-cookie">{{ t.languages.cookieLifetime }}</label><input class="form-control" id="settings-language-cookie" type="number" min="0" name="cookieLifetime" value="{{ page.admin.settings.data.cookieLifetime }}" required><div class="form-text">{{ t.languages.cookieHelp }}</div></div>
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+    <h2 class="admin-section-label">{{ t.languages.installed }}</h2>
+    <div class="admin-status-list">{% for language in page.admin.settings.data.available %}<div class="admin-status-row"><div><strong>{{ language.name }}</strong><div class="admin-muted admin-small">{{ language.html ?: t.languages.localeMissing }} · {{ language.code }}</div></div>{% if language.code == page.admin.settings.data.default %}<span class="status-badge status-ok">{{ t.languages.defaultBadge }}</span>{% endif %}</div>{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if section == 'scheduler' %}
+{% if page.admin.settings.data.mode == 'cron' %}<section class="admin-card admin-section-card"><h2 class="admin-card-title">{{ t.scheduler.cron }}</h2><p class="admin-muted">{{ t.scheduler.cronHelp }}</p><code class="token d-block mb-3">{{ page.admin.settings.data.cronCommand }}</code><dl class="admin-kv admin-kv-wide"><div><dt>{{ t.scheduler.lastRun }}</dt><dd>{% if page.admin.settings.data.cronHeartbeat %}{{ page.admin.settings.data.cronHeartbeat|date('d.m.Y H:i:s') }}{% else %}{{ t.scheduler.never }}{% endif %}</dd></div><div><dt>{{ t.scheduler.state }}</dt><dd>{% if page.admin.settings.data.cronHealthy %}<span class="status-badge status-ok">{{ t.scheduler.healthy }}</span>{% else %}<span class="status-badge status-error">{{ t.scheduler.unhealthy }}</span>{% endif %}</dd></div></dl>{% if page.admin.settings.data.error %}<div class="admin-error-text">{{ page.admin.settings.data.error }}</div>{% endif %}</section>{% endif %}
+<section class="admin-card admin-section-card"><h2 class="admin-card-title">{{ t.scheduler.mode }}</h2><form method="post" class="admin-form-stack"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><label class="form-check"><input class="form-check-input" type="radio" name="mode" value="request"{% if page.admin.settings.data.mode == 'request' %} checked{% endif %}><span class="form-check-label"><strong>{{ t.scheduler.request }}</strong><br><span class="admin-muted admin-small">{{ t.scheduler.requestHelp }}</span></span></label><label class="form-check"><input class="form-check-input" type="radio" name="mode" value="cron"{% if page.admin.settings.data.mode == 'cron' %} checked{% endif %}><span class="form-check-label"><strong>{{ t.scheduler.cron }}</strong><br><span class="admin-muted admin-small">{{ t.scheduler.cronModeHelp }}</span></span></label><div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div></form></section>
+<section class="admin-card admin-section-card"><h2 class="admin-card-title">{{ t.scheduler.tasks }}</h2>{% if page.admin.settings.data.tasks %}<div class="table-responsive"><table class="table admin-table mb-0"><thead><tr><th>{{ t.scheduler.task }}</th><th>{{ t.scheduler.owner }}</th><th>{{ t.scheduler.interval }}</th><th>{{ t.scheduler.lastSuccess }}</th><th>{{ t.scheduler.error }}</th></tr></thead><tbody>{% for task in page.admin.settings.data.tasks %}<tr><td><code>{{ task.id }}</code></td><td>{{ task.owner }}</td><td>{{ task.intervalSeconds }} {{ t.common.seconds }}</td><td>{% if task.lastSuccess %}{{ task.lastSuccess|date('d.m.Y H:i:s') }}{% else %}—{% endif %}</td><td>{% if task.lastError %}<span class="text-danger">{{ task.lastError }}</span>{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="admin-muted mb-0">{{ t.scheduler.noTasks }}</p>{% endif %}</section>
+{% endif %}
+
+{% if section == 'access' %}
+<section class="admin-card admin-form-card"><h2 class="admin-card-title">{{ t.access.rateTitle }}</h2><form method="post" class="admin-form-stack"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="rate-limit"><div class="admin-field-grid"><div><label class="form-label" for="settings-admin-rate-limit">{{ t.access.rateLimit }}</label><input class="form-control" id="settings-admin-rate-limit" type="number" min="1" name="limit" value="{{ page.admin.settings.data.rateLimit.limit }}" required></div><div><label class="form-label" for="settings-admin-rate-window">{{ t.access.rateWindow }}</label><input class="form-control" id="settings-admin-rate-window" type="number" min="1" name="window" value="{{ page.admin.settings.data.rateLimit.window }}" required></div></div><div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div></form></section>
+<section class="admin-card admin-form-card"><h2 class="admin-card-title">{{ t.access.title }}</h2><p class="admin-muted">{{ t.access.pathHelp }}</p><dl class="admin-kv admin-kv-wide mb-4"><div><dt>{{ t.access.currentPath }}</dt><dd><code>{{ page.admin.settings.data.path }}</code></dd></div></dl><form method="post" class="admin-form-stack"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="rotate-path"><label class="form-check"><input class="form-check-input" type="checkbox" name="confirm" value="1" required><span class="form-check-label">{{ t.access.rotateConfirm }}</span></label><div><button class="btn btn-danger" type="submit">{{ t.access.rotate }}</button></div></form></section>
+{% endif %}
+{% endblock %}

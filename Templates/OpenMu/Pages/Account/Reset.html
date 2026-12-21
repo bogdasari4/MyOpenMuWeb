@@ -1,0 +1,14 @@
+{% include 'Pages/Account.html' %}
+{% set reset = page.account.reset %}
+<div class="form-shell">
+    <p class="mb-2">{{ page.account.text.requirementsforreset }}</p>
+    <ul class="requirements-list">
+        <li>{{ page.account.text.resetforreset|format(reset.requirements.resetmin, reset.character.stats.resets) }}</li>
+        <li>{{ page.account.text.levelforreset|format(reset.requirements.level, reset.character.stats.level) }}</li>
+        <li>{{ page.account.text.zenforreset|format(reset.requirements.zen|format_number, reset.character.zen|format_number) }}</li>
+    </ul>
+    <form method="post" name="reset" action="{{ url('/account/reset') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="form-actions"><button class="btn btn-secondary" type="submit" name="reset" value="1">{{ page.account.text.form.button.submit }}</button></div>
+    </form>
+</div>

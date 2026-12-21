@@ -1,0 +1,31 @@
+{% set about = page.about %}
+<h1 class="title">{{ about.text.title }}</h1>
+
+{% for info in about.info %}
+    <article class="mb-4">
+        <div class="block-card server-card mb-2">
+            <div class="server-jewel jewel-{{ info.serverid }}" aria-hidden="true"></div>
+            <div class="server-card__content">
+                <div class="server-card__head">
+                    <strong class="server-card__name">{{ info.name }}</strong>
+                    <span class="server-card__rate">x{{ info.experience }}</span>
+                </div>
+                <div class="server-card__status {{ info.status ? 'status-online' : 'status-offline' }}">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    {{ info.status ? about.text.status.online : about.text.status.offline }}
+                </div>
+            </div>
+        </div>
+        <ul class="list-group list-group-flush detail-list">
+            <li class="list-group-item"><span>{{ about.text.info.max_level }}</span><strong>{{ info.configuration.maxlevel }} Lv.</strong></li>
+            <li class="list-group-item"><span>{{ about.text.info.max_master_level }}</span><strong>{{ info.configuration.maxmasterlevel }} Lv.</strong></li>
+            <li class="list-group-item"><span>{{ about.text.info.experience }}</span><strong>x{{ info.configuration.experience }}</strong></li>
+            <li class="list-group-item"><span>{{ about.text.info.min_monster_level_up_master_level }}</span><strong>{{ info.configuration.minmoblevelformasterexp }} Lv.</strong></li>
+            <li class="list-group-item"><span>{{ about.text.info.maximum_zen_in_inventory }}</span><strong>{{ info.configuration.maxinvzen|format_number }} zen</strong></li>
+            <li class="list-group-item"><span>{{ about.text.info.maximum_zen_in_vault }}</span><strong>{{ info.configuration.maxvaultzen|format_number }} zen</strong></li>
+            <li class="list-group-item"><span>{{ about.text.info.max_character }}</span><strong>{{ info.configuration.maxcharacc }}</strong></li>
+            <li class="list-group-item"><span>{{ about.text.info.max_character_party }}</span><strong>{{ info.configuration.maxpartysize }}</strong></li>
+            <li class="list-group-item"><span>{{ about.text.info.expires_drop_item }}</span><strong>{{ info.configuration.itemdur }}</strong></li>
+        </ul>
+    </article>
+{% endfor %}

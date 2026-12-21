@@ -1,0 +1,38 @@
+{% set character = page.character %}
+{% set info = character.info %}
+<div class="page-heading">
+    <h1 class="title">{{ character.text.title }}</h1>
+    <span class="page-heading__meta">{{ info.name }}</span>
+</div>
+
+<div class="entity-grid">
+    <div class="entity-visual char">
+        <div class="rounded-circle border avatar-{{ info.class.id }}"></div>
+        <strong class="font-monospace">{{ info.location.map }}</strong>
+        <span class="font-monospace">x:{{ info.location.x }} y:{{ info.location.y }}</span>
+    </div>
+    <ul class="list-group list-group-flush detail-list">
+        <li class="list-group-item"><span>{{ character.text.name }}</span><strong>{{ info.name }}</strong></li>
+        <li class="list-group-item"><span>{{ character.text.class }}</span><span class="class-{{ info.class.id }}">{{ info.class.name }}</span></li>
+        <li class="list-group-item">
+            <span>{{ character.text.guild }}</span>
+            <span>
+                {% if info.guild %}
+                    <img src="{{ url('/api/guildmark') }}?data={{ info.guild.logo|url_encode }}" width="16" height="16" alt="">
+                    <a href="{{ url('/guild/' ~ (info.guild.name|url_encode)) }}" class="theme-link">{{ info.guild.name }}</a>
+                {% else %}
+                    <span class="text-secondary">{{ character.text.noguild }}</span>
+                {% endif %}
+            </span>
+        </li>
+        <li class="list-group-item"><span>{{ character.text.resets }}</span><strong>{{ info.stats.resets }}</strong></li>
+        <li class="list-group-item"><span>{{ character.text.level }}</span><strong>{{ info.stats.level }}</strong></li>
+        <li class="list-group-item"><span>{{ character.text.strength }}</span><strong>{{ info.stats.strength|format_number }}</strong></li>
+        <li class="list-group-item"><span>{{ character.text.agility }}</span><strong>{{ info.stats.agility|format_number }}</strong></li>
+        <li class="list-group-item"><span>{{ character.text.vitality }}</span><strong>{{ info.stats.vitality|format_number }}</strong></li>
+        <li class="list-group-item"><span>{{ character.text.energy }}</span><strong>{{ info.stats.energy|format_number }}</strong></li>
+        {% if info.stats.leadership is defined %}
+            <li class="list-group-item"><span>{{ character.text.leadership }}</span><strong>{{ info.stats.leadership|format_number }}</strong></li>
+        {% endif %}
+    </ul>
+</div>

@@ -1,0 +1,39 @@
+{% extends '@system/Admin/Layout.html' %}
+{% set text = page.admin.text %}
+
+{% block title %}MyOpenMuWeb — {{ text.title }}{% endblock %}
+{% block admin_title %}{{ text.title }}{% endblock %}
+{% block admin_subtitle %}<p class="admin-muted mb-0">{{ text.subtitle }}</p>{% endblock %}
+
+{% block admin_actions %}
+    <a class="btn btn-dark" href="{{ url(page.admin.basePath ~ '/modules/install') }}">{{ text.install }}</a>
+{% endblock %}
+
+{% block admin_content %}
+<section class="admin-card admin-card-table">
+    {% if page.admin.modules %}
+        <div class="table-responsive">
+            <table class="table admin-table align-middle mb-0">
+                <thead><tr><th>{{ text.module }}</th><th>{{ text.version }}</th><th>Core API</th><th>{{ text.state }}</th></tr></thead>
+                <tbody>
+                {% for module in page.admin.modules %}
+                    <tr>
+                        <td>
+                            <a class="admin-module-link" href="{{ url(page.admin.basePath ~ '/modules/' ~ module.id) }}">{{ module.name }}</a>
+                            <div class="admin-muted admin-small">{{ module.id }}</div>
+                            {% if module.error %}<div class="admin-error-text">{{ module.error }}</div>{% endif %}
+                            {% if module.errorDetail %}<div class="admin-muted admin-small">{{ module.errorDetail }}</div>{% endif %}
+                        </td>
+                        <td>{{ module.version }}</td>
+                        <td>{{ module.coreApi }}</td>
+                        <td><span class="status-badge status-{{ module.state }}">{{ module.stateLabel }}</span></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="admin-empty"><h2 class="h5">{{ text.emptyTitle }}</h2><p class="admin-muted mb-0">{{ text.emptyText }}</p></div>
+    {% endif %}
+</section>
+{% endblock %}

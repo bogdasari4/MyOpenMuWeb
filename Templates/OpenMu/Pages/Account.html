@@ -1,0 +1,13 @@
+{% set account = page.account %}
+<div class="page-heading">
+    <h1 class="title">{{ account.text.title }}</h1>
+    <span class="page-heading__meta">{{ account.text.subtitle }}</span>
+</div>
+
+<ul class="nav nav-tabs justify-content-center account-tabs">
+    {% for nav in account.nav %}
+        <li class="nav-item">
+            <a class="nav-link account-nav-link {{ nav.active }} text-decoration-none fw-bold" href="{{ url(nav.link) }}"{% if nav.active %} aria-current="page"{% endif %}>{{ nav.name }}</a>
+        </li>
+    {% endfor %}
+</ul>

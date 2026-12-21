@@ -1,0 +1,9 @@
+{
+    "defaultLifetime": 900,
+    "pageLifetime": {
+        "about": 43200
+    },
+    "blockLifetime": {
+        "serverInfo": 1800
+    }
+}

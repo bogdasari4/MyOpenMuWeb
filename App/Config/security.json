@@ -1,0 +1,53 @@
+{
+    "rateLimit": {
+        "signin": {
+            "accountLimit": 5,
+            "ipLimit": 25,
+            "window": 300
+        },
+        "signup": {
+            "limit": 5,
+            "window": 3600
+        },
+        "changePassword": {
+            "limit": 5,
+            "window": 300
+        },
+        "admin": {
+            "limit": 10,
+            "window": 300
+        }
+    },
+    "validation": {
+        "signup": {
+            "loginName": {
+                "minLength": 4,
+                "maxLength": 10
+            },
+            "password": {
+                "minLength": 4,
+                "maxLength": 10
+            },
+            "email": {
+                "minLength": 6,
+                "maxLength": 64
+            }
+        },
+        "signin": {
+            "loginName": {
+                "minLength": 4,
+                "maxLength": 10
+            },
+            "password": {
+                "minLength": 4,
+                "maxLength": 10
+            }
+        },
+        "changePassword": {
+            "password": {
+                "minLength": 4,
+                "maxLength": 10
+            }
+        }
+    }
+}

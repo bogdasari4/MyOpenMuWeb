@@ -1,67 +1,41 @@
 <?php
-/**
- * MyOpenMuWeb
- * @see https://github.com/bogdasari4/MyOpenMuWeb
- */
+
+declare(strict_types=1);
 
 namespace App\Pages;
 
 use App\Core\Adapter\PageAdapter;
+use App\Core\Cache\CoreCacheProfiles;
 
-/**
- * The `About` page is designed to display information for each server.
- * We read the cache of the `serverInfo` block template,
- * using the `configurationID` keys we display information about each server.
- * If the `serverInfo` cache does not exist, create it.
- * 
- * @author Bogdan Reva <tip-bodya@yandex.com>
- */
 final class About extends PageAdapter
 {
-    /**
-     * The public function `getInfo()` provides data for rendering pages.
-     * @return array
-     * We return an array of data.
-     */
     public function getInfo(): array
     {
-        return $this->setInfo();
-    }
+        $cache = $this->cache();
+        $serverCache = $this->app->cache->create(
+            CoreCacheProfiles::block('serverInfo', $this->app->config->get('cache'))
+        );
 
-    /**
-     * The private function `setInfo()` collects information into a data array.
-     * @return array
-     * We return an array of data.
-     */
-    private function setInfo(): array
-    {
-        $data['text'] = __LANG['body']['page']['about'];
-        $data['info'] = $this->cache()->get(function (array $config): array {
-            $serverInfoCache = $this->cache()->getInfo();
-            if(!$serverInfoCache->isHit()) {
-                $serverInfoCache->set($this->readyQueries()->serverInfo()->sideServerInfo());
-                $this->cache()->save($serverInfoCache);
-            }
+        return [
+            'text' => $this->text('body.page.about', []),
+            'info' => $cache->get(function (array $_config) use ($serverCache): array {
+                $serverInfo = $serverCache->get(
+                    fn(array $_serverConfig): array => $this->app->server->sideServerInfo()
+                );
 
-            foreach($serverInfoCache->get() as $value) {
+                $configurations = [];
+                $result = [];
+                foreach ($serverInfo as $server) {
+                    $configurationId = (string) $server['configuration'];
+                    $configurations[$configurationId] ??= $this->app->server->serverConfigurationInfo($configurationId);
 
-                $gameServerID = [];
-
-                $data[$value['serverid']] = $value;
-
-                if (!in_array($value['configuration'], $gameServerID)) {
-                    $gameServerID[] = $value['configuration'];
-                    $gameConfiguration[$value['configuration']] = $this->readyQueries()->serverInfo()->serverConfigurationInfo($value['configuration']);
+                    $serverId = (string) $server['serverid'];
+                    $result[$serverId] = $server;
+                    $result[$serverId]['configuration'] = $configurations[$configurationId];
                 }
 
-                $data[$value['serverid']]['configuration'] = $gameConfiguration[$value['configuration']];
-            }
-
-            return $data;
-        });
-
-        return $data;
+                return $result;
+            }),
+        ];
     }
 }
-
-?>

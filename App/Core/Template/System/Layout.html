@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>{% block title %}MyOpenMuWeb{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ asset('system', 'Css/system.css') }}">
+</head>
+<body class="system-page min-vh-100">
+{% block body %}
+    <main class="container system-shell {% block shell_class %}{% endblock %}">
+        <header class="text-center mb-4">
+            <img class="system-logo" src="{{ asset('system', 'Images/logo.png') }}" alt="MyOpenMuWeb">
+            <h1 class="h3 mt-3 mb-1">MyOpenMuWeb</h1>
+            {% block subtitle %}{% endblock %}
+        </header>
+        <section class="bg-white rounded-3 shadow-sm p-4 p-md-5">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+{% endblock %}
+</body>
+</html>

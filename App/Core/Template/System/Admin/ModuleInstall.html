@@ -1,0 +1,35 @@
+{% extends '@system/Admin/Layout.html' %}
+{% set text = page.admin.install.text %}
+
+{% block title %}MyOpenMuWeb — {{ text.title }}{% endblock %}
+{% block admin_title %}{{ text.title }}{% endblock %}
+{% block admin_subtitle %}<p class="admin-muted mb-0">{{ text.subtitle }}</p>{% endblock %}
+{% block admin_actions %}<a class="btn btn-outline-dark" href="{{ url(page.admin.basePath ~ '/modules') }}">{{ text.back }}</a>{% endblock %}
+
+{% block admin_content %}
+<section class="admin-card admin-form-card">
+    {% if page.admin.install.error %}
+        <div class="alert alert-danger" role="alert">
+            {{ page.admin.install.error }}
+            {% if page.admin.install.errorDetail %}
+                <details class="mt-2"><summary>{{ text.technicalDetails }}</summary><code>{{ page.admin.install.errorDetail }}</code></details>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div>
+            <label class="form-label" for="module-package">{{ text.package }}</label>
+            <input class="form-control" id="module-package" type="file" name="package" accept=".zip,application/zip" required>
+            <div class="form-text">{{ text.maxSize|replace({'{size}': page.admin.install.maxPackageMb}) }}</div>
+        </div>
+        <div>
+            <label class="form-label" for="module-sha256">SHA-256</label>
+            <input class="form-control font-monospace" id="module-sha256" type="text" name="sha256" minlength="64" maxlength="64" pattern="[A-Fa-f0-9]{64}" autocomplete="off" spellcheck="false" required>
+            <div class="form-text">{{ text.shaHelp }}</div>
+        </div>
+        <div><button class="btn btn-dark" type="submit">{{ text.submit }}</button></div>
+    </form>
+</section>
+{% endblock %}

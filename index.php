@@ -2,23 +2,18 @@
 /**
  * MyOpenMuWeb
  * @see https://github.com/bogdasari4/MyOpenMuWeb
- * @author Bogdan Reva <tip-bodya@yandex.com>
  */
 
-try {
+declare(strict_types=1);
 
-    /**
-     * We catch system exceptions and load the engine.
-     */
-    if(!@include_once('App/Application.php')) throw new Exception('Failed to load application file.');
-
-    $App = new App;
-    $App->loader();
-
-} catch(Exception $e) {
-
-    exit($e->getMessage());
-    
+if (PHP_VERSION_ID < 80200) {
+    http_response_code(500);
+    header('Content-Type: text/html; charset=UTF-8');
+    header('Cache-Control: no-store');
+    echo '<!doctype html><html lang="ru"><meta charset="utf-8"><title>MyOpenMuWeb</title><body style="font-family:system-ui;margin:3rem"><h1>MyOpenMuWeb</h1><p>Для запуска установщика требуется PHP 8.2 или новее.</p><p>Текущая версия: ' . htmlspecialchars(PHP_VERSION, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p></body></html>';
+    exit;
 }
 
-?>
+require __DIR__ . '/App/Package/autoload.php';
+
+(new App\Core\Kernel(__DIR__))->run();

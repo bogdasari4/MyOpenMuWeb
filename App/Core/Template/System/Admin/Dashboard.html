@@ -1,0 +1,78 @@
+{% extends '@system/Admin/Layout.html' %}
+{% set text = page.admin.text %}
+
+{% block title %}MyOpenMuWeb — {{ text.title }}{% endblock %}
+{% block admin_title %}{{ text.title }}{% endblock %}
+{% block admin_subtitle %}<p class="admin-muted mb-0">{{ text.subtitle }}</p>{% endblock %}
+
+{% block admin_content %}
+<div class="admin-grid admin-grid-2">
+    <section class="admin-card">
+        <h2 class="admin-card-title">{{ text.system }}</h2>
+        <dl class="admin-kv">
+            <div><dt>PHP</dt><dd>{{ page.admin.system.php }}</dd></div>
+            <div><dt>{{ text.theme }}</dt><dd>{{ page.admin.system.theme }}</dd></div>
+            <div><dt>Module API</dt><dd>{{ page.admin.system.moduleApi }}</dd></div>
+        </dl>
+    </section>
+
+    <section class="admin-card">
+        <h2 class="admin-card-title">{{ text.integrations }}</h2>
+        <div class="admin-status-list">
+            <div class="admin-status-row">
+                <div>
+                    <strong>PostgreSQL</strong>
+                    <div class="admin-muted admin-small">{{ page.admin.integrations.database.target }}</div>
+                    {% if page.admin.integrations.database.error %}<div class="admin-error-text">{{ page.admin.integrations.database.error }}</div>{% endif %}
+                    {% if page.admin.integrations.database.detail %}<div class="admin-muted admin-small">{{ page.admin.integrations.database.detail }}</div>{% endif %}
+                </div>
+                <span class="status-badge {{ page.admin.integrations.database.ok ? 'status-ok' : 'status-error' }}">{{ page.admin.integrations.database.ok ? text.connected : text.error }}</span>
+            </div>
+            <div class="admin-status-row">
+                <div>
+                    <strong>OpenMU API</strong>
+                    <div class="admin-muted admin-small">{{ page.admin.integrations.api.target }}</div>
+                    {% if page.admin.integrations.api.error %}<div class="admin-error-text">{{ page.admin.integrations.api.error }}</div>{% endif %}
+                    {% if page.admin.integrations.api.detail %}<div class="admin-muted admin-small">{{ page.admin.integrations.api.detail }}</div>{% endif %}
+                </div>
+                <span class="status-badge {{ page.admin.integrations.api.ok ? 'status-ok' : 'status-error' }}">{{ page.admin.integrations.api.ok ? text.available : text.error }}</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-card">
+        <h2 class="admin-card-title">{{ text.gameServers }}</h2>
+        {% if page.admin.serversError %}
+            <div class="admin-error-text">{{ page.admin.serversError }}</div>
+            {% if page.admin.serversErrorDetail %}<div class="admin-muted admin-small">{{ page.admin.serversErrorDetail }}</div>{% endif %}
+        {% elseif page.admin.servers %}
+            <div class="admin-status-list">
+                {% for server in page.admin.servers %}
+                    <div class="admin-status-row">
+                        <div>
+                            <strong>{{ server.name }}</strong>
+                            {% if server.id %}<div class="admin-muted admin-small">{{ text.serverId }} {{ server.id }}</div>{% endif %}
+                        </div>
+                        <span class="status-badge {{ server.online ? 'status-ok' : 'status-error' }}">{{ server.online ? 'Online' : 'Offline' }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="admin-muted mb-0">{{ text.noServers }}</p>
+        {% endif %}
+    </section>
+
+    <section class="admin-card">
+        <div class="admin-card-heading">
+            <h2 class="admin-card-title mb-0">{{ text.modules }}</h2>
+            <a href="{{ url(page.admin.basePath ~ '/modules') }}">{{ text.open }}</a>
+        </div>
+        <div class="admin-metrics">
+            <div><strong>{{ page.admin.modules.total }}</strong><span>{{ text.installed }}</span></div>
+            <div><strong>{{ page.admin.modules.enabled }}</strong><span>{{ text.enabled }}</span></div>
+            <div><strong>{{ page.admin.modules.inactive }}</strong><span>{{ text.disabled }}</span></div>
+            <div><strong>{{ page.admin.modules.problems }}</strong><span>{{ text.problems }}</span></div>
+        </div>
+    </section>
+</div>
+{% endblock %}

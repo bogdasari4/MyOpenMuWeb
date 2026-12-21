@@ -1,0 +1,25 @@
+{% set block = template.body.main.block.accountMenu %}
+<div class="block-card block-card--heading">
+    <h2 class="block-title">{{ block.text.title }}</h2>
+    <span class="block-meta">{{ block.text.characterSelect }}</span>
+</div>
+
+<div class="block-card block-card--nav">
+    <nav class="account-menu" aria-label="Account">
+        {% for section in ['user', 'character'] %}
+            {% for item in block.nav[section]|default([]) %}
+                <a class="account-menu__link {{ item.active }}" href="{{ url(item.link) }}"{% if item.active %} aria-current="page"{% endif %}>
+                    <span class="account-menu__arrow" aria-hidden="true">→</span>
+                    <span>{{ item.name }}</span>
+                </a>
+            {% endfor %}
+        {% endfor %}
+        <form method="post" action="{{ url('/logout') }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+            <button class="account-menu__link account-menu__link--danger" type="submit">
+                <span class="account-menu__arrow" aria-hidden="true">→</span>
+                <span>{{ block.text.logout }}</span>
+            </button>
+        </form>
+    </nav>
+</div>

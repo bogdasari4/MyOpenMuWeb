@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>OpenMu WebSite</title>
+    <link rel="shortcut icon" href="{{ asset('theme', 'favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ asset('theme', 'Css/main.css') }}">
+</head>
+<body class="site-body d-flex flex-column min-vh-100">
+{% set body = template.body %}
+{% set text = template.text %}
+<header class="site-header">
+    <div class="site-container site-header__inner">
+        <a href="{{ url('/') }}" class="brand-mark brand-mark--header" aria-label="OpenMu WebSite"></a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            {% for key, nav in body.header.nav %}
+                <a href="{{ url(nav.link) }}" class="site-nav__link text-uppercase">{{ text.header.nav[key] }}</a>
+            {% endfor %}
+        </nav>
+
+        {% if not body.header.isLogin %}
+            <div class="site-actions">
+                <a href="{{ url('/sigin') }}" class="btn btn-custom-1">{{ text.header.sigin }}</a>
+                <a href="{{ url('/signup') }}" class="btn btn-custom-2">{{ text.header.signup }}</a>
+            </div>
+        {% endif %}
+    </div>
+</header>
+
+<main class="site-container site-main">
+    <section class="site-hero" aria-label="OpenMu WebSite">
+        <a href="{{ url('/') }}" class="brand-mark brand-mark--hero" aria-label="OpenMu WebSite"></a>
+    </section>
+
+    <div class="site-layout">
+        <section class="content-card">
+            {% for alert in template.alerts %}
+                <div class="site-alert" style="{{ alert.style }}" role="status">{{ alert.message }}</div>
+            {% endfor %}
+            {{ content|raw }}
+        </section>
+
+        <aside class="site-sidebar" aria-label="Sidebar">
+            {% for key, block in body.main.block %}
+                {% if block %}
+                    <section class="sidebar-block">{% include 'Body_' ~ key ~ '.html' %}</section>
+                {% endif %}
+            {% endfor %}
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer mt-auto">
+    <div class="site-container">
+        <div class="site-footer__card">
+            <p class="site-footer__copy">© 2023 OpenMu WebSite</p>
+            <a href="{{ url('/') }}" class="brand-mark brand-mark--footer" aria-label="OpenMu WebSite"></a>
+            <div class="language-switcher">
+                <span class="language-switcher__label">{{ text.footer.langugage.lang }}</span>
+                <div class="language-switcher__actions">
+                    {% for language in template.languages %}
+                        <form method="post" action="{{ url('/language') }}">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                            <input type="hidden" name="language" value="{{ language.code }}">
+                            <button type="submit" class="language-button {{ language.html }} {{ language.code == template.currentLanguage ? 'active' : '' }}" aria-label="{{ language.name }}" title="{{ language.name }}">{{ language.html|upper }}</button>
+                        </form>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

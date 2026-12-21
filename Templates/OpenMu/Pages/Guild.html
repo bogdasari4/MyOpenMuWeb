@@ -1,0 +1,46 @@
+{% set guild = page.guild %}
+{% set info = guild.info %}
+<div class="page-heading">
+    <h1 class="title">{{ guild.text.title }}</h1>
+    <span class="page-heading__meta">{{ info.name }}</span>
+</div>
+
+<div class="entity-grid mb-4">
+    <div class="entity-visual">
+        <div class="guild-mark"><img src="{{ url('/api/guildmark') }}?data={{ info.logo|url_encode }}" width="128" height="128" alt=""></div>
+    </div>
+    <ul class="list-group list-group-flush detail-list">
+        <li class="list-group-item"><span>{{ guild.text.info.name }}</span><strong>{{ info.name }}</strong></li>
+        <li class="list-group-item"><span>{{ guild.text.info.master }}</span><a class="theme-link" href="{{ url('/character/' ~ (info.master|url_encode)) }}">{{ info.master }}</a></li>
+        <li class="list-group-item"><span>{{ guild.text.info.members }}</span><strong>{{ info.members|length }}</strong></li>
+        <li class="list-group-item"><span>{{ guild.text.info.score }}</span><strong>{{ info.score }}</strong></li>
+    </ul>
+</div>
+
+<h2 class="section-heading">{{ guild.text.member_guild }}</h2>
+<div class="table-scroll">
+    <table class="table table-striped theme-table">
+        <thead>
+            <tr>
+                <th scope="col">{{ guild.text.table.rank }}</th>
+                <th scope="col">{{ guild.text.table.character }}</th>
+                <th scope="col">{{ guild.text.table.class }}</th>
+                <th scope="col">{{ guild.text.table.level }}</th>
+                <th scope="col">{{ guild.text.table.reset }}</th>
+                <th scope="col">{{ guild.text.table.status }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in info.members %}
+                <tr>
+                    <td>{{ member.rank }}</td>
+                    <td><a class="theme-link" href="{{ url('/character/' ~ (member.name|url_encode)) }}">{{ member.name }}</a></td>
+                    <td><span class="class-{{ member.class.id }}">{{ member.class.name }}</span></td>
+                    <td>{{ member.stats.level }}</td>
+                    <td>{{ member.stats.resets }}</td>
+                    <td>{{ member.status }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

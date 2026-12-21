@@ -1,0 +1,18 @@
+{
+  "id": "myopenmuweb.wallet",
+  "name": "MyOpenMuWeb Wallet",
+  "version": "1.0.2",
+  "coreApi": 3,
+  "entry": "MyOpenMuWeb\\Wallet\\WalletModule",
+  "autoload": {
+    "namespace": "MyOpenMuWeb\\Wallet\\",
+    "path": "Src"
+  },
+  "dependencies": {},
+  "optionalDependencies": {},
+  "migrations": {
+    "001_create_wallet": "MyOpenMuWeb\\Wallet\\Migration\\CreateWallet",
+    "002_balance_currency_index": "MyOpenMuWeb\\Wallet\\Migration\\AddBalanceCurrencyIndex"
+  },
+  "databasePrefix": "Wallet"
+}

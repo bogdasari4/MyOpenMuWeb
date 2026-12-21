@@ -1,5 +1,4 @@
 <?php
-
 /**
  * MyOpenMuWeb
  * @see https://github.com/bogdasari4/MyOpenMuWeb
@@ -7,63 +6,23 @@
 
 namespace App;
 
-use App\Core\Component\GetLanguageCode;
+use App\Core\Translation\Translator;
 
-/**
- * A notification class that uses an extending exception class.
- * 
- * @author Bogdan Reva <tip-bodya@yandex.com>
- */
 final class Alert extends \Exception
 {
-    use GetLanguageCode;
-
-    private array $alertList;
-
-    /**
-     * Summary of __construct
-     * @param int $hexcode
-     * Alert code.
-     * @param string $type
-     * Message type.
-     * `info`, `success`, `warning`, `danger`.
-     * @param string $redirect
-     * Redirect to page.
-     * @param \Throwable|null $previous
-     */
-    public function __construct(private int $hexcode, private string $type = '', string $redirect = '', ?\Throwable $previous = null)
-    {
+    public function __construct(
+        private int $hexcode,
+        private string $type = '',
+        private string $redirect = '',
+        ?\Throwable $previous = null
+    ) {
         parent::__construct('', 0, $previous);
-
-        if (defined('__CONFIG_LANGUAGE_SET') && defined('__ROOT_APP_JSON_LANG'))
-            $this->loadAlertFile();
-
-
-        if ($redirect)
-            header('Refresh:3; url=' . $redirect);
     }
 
-    /**
-     * loading alert sheet.
-     */
-    private function loadAlertFile(): void
+    /** @return array{message:string,style:string} */
+    public function view(Translator $translator): array
     {
-        $pathFile = __ROOT_APP_JSON_LANG . $this->getLanguageCode() . DIRECTORY_SEPARATOR . 'Alert.json';
-        if (file_exists($pathFile)) {
-            $alertFile = json_decode(file_get_contents($pathFile), true);
-            if ($alertFile != null) {
-                $this->alertList = $alertFile;
-            }
-        }
-    }
-
-    /**
-     * We display a ready-made HTML/CSS alert template with a message.
-     * @return string
-     */
-    public function getCalloutTemplate(): string
-    {
-        $type = match ($this->type) {
+        $style = match ($this->type) {
             'info' => 'color: #055160; background-color: #cff4fc; border-left: 0.25rem solid #9eeaf9;',
             'success' => 'color: #0a3622; background-color: #d1e7dd; border-left: 0.25rem solid #a3cfbb;',
             'warning' => 'color: #664d03; background-color: #fff3cd; border-left: 0.25rem solid #ffe69c;',
@@ -71,42 +30,29 @@ final class Alert extends \Exception
             default => 'color: inherit; background-color: #f8f9fa; border-left: 0.25rem solid #dee2e6;'
         };
 
-        $callout = '<div style="padding: 1.25rem; margin-top: 1.25rem; margin-bottom: 1.25rem; ' . $type . '">';
-        $callout .= $this->getRawMessage();
-        $callout .= '</div>';
-
-        return $callout;
+        return [
+            'message' => $translator->alert($this->hexcode),
+            'style' => $style,
+        ];
     }
 
-    /**
-     * Return the message string. 
-     * If there is no starkey in the array, return `hexcode`.
-     * @return string
-     */
-    public function getRawMessage(): string
+    public function codeValue(): int
     {
-        $hexcode = $this->getRawCode();
-        if ($this->alertList && isset($this->alertList[$hexcode]))
-            return $this->alertList[$hexcode];
-        return $hexcode;
+        return $this->hexcode;
     }
 
-    /**
-     * Return `hexcode`.
-     * @return string
-     */
+    public function type(): string
+    {
+        return $this->type;
+    }
+
     public function getRawCode(): string
     {
         return dechex($this->hexcode);
     }
 
-    /**
-     * Return the message type.
-     * `info`, `success`, `warning`, `danger`.
-     * @return string
-     */
-    public function getRawType(): string
+    public function redirect(): string
     {
-        return $this->type;
+        return $this->redirect;
     }
 }

@@ -1,0 +1,11 @@
+{
+    "language": {
+        "default": 570,
+        "cookieLifetime": 2419200
+    },
+    "timezone": "Europe/Moscow",
+    "template": "OpenMu",
+    "scheduler": {
+        "mode": "request"
+    }
+}

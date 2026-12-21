@@ -1,9 +1,13 @@
 {
-
     "name": "bogdanreva/openmuweb",
     "type": "project",
     "description": "Website for OpenMu",
-    "keywords": ["openmu", "Website", "MUnique", "php"],
+    "keywords": [
+        "openmu",
+        "Website",
+        "MUnique",
+        "php"
+    ],
     "license": "MIT",
     "authors": [
         {
@@ -11,21 +15,24 @@
             "email": "tip-bodya@yandex.com"
         }
     ],
-
     "require": {
-        "php": "^8.0",
+        "php": ">=8.2",
         "phpmailer/phpmailer": "^6.9",
-        "symfony/cache":"^6.3",
+        "symfony/cache": "^6.3",
         "twig/twig": "^3.11",
-        "twig/intl-extra":"^3.12",
-        "twig/extra-bundle":"^3.20"
+        "twig/intl-extra": "^3.12",
+        "twig/extra-bundle": "^3.20"
     },
-
     "config": {
         "vendor-dir": "App/Package",
         "optimize-autoloader": true,
         "allow-plugins": {
             "symfony/flex": true
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "App/"
         }
     }
 }

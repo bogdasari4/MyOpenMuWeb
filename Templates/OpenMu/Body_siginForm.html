@@ -1,0 +1,23 @@
+{% set block = template.body.main.block.siginForm %}
+<div class="block-card block-card--heading">
+    <h2 class="block-title">{{ block.text.title }}</h2>
+    <a href="{{ url('/signup') }}" class="theme-link">{{ block.text.subtitle }}</a>
+</div>
+
+<div class="block-card">
+    <form autocomplete="on" method="post" name="sigin" action="{{ url('/sigin') }}" class="compact-form">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="mb-3">
+            <label for="sidebar-login" class="form-label">{{ block.text.form.username }}</label>
+            <input type="text" id="sidebar-login" name="sigin[loginName]" class="form-control" minlength="{{ block.config.loginName.minLength }}" maxlength="{{ block.config.loginName.maxLength }}" pattern="^[A-Za-z0-9]+$" autocomplete="username" required>
+        </div>
+        <div class="mb-3">
+            <label for="sidebar-password" class="form-label">{{ block.text.form.password }}</label>
+            <input type="password" id="sidebar-password" name="sigin[password]" class="form-control" minlength="{{ block.config.password.minLength }}" maxlength="{{ block.config.password.maxLength }}" pattern="^[A-Za-z0-9]+$" autocomplete="current-password" required>
+        </div>
+        <div class="compact-form__actions">
+            <button type="submit" class="btn btn-custom-1">{{ block.text.form.submit }}</button>
+            <a href="{{ url('/signup') }}" class="theme-link">{{ block.text.form.register }}</a>
+        </div>
+    </form>
+</div>

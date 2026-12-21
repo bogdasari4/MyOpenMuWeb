@@ -1,0 +1,819 @@
+{
+    "localization": "Русский",
+    "html": "ru",
+    "alt": "ruRu",
+    "admin": {
+        "layout": {
+            "brandSubtitle": "Администрирование",
+            "ariaLabel": "Администрирование",
+            "sections": {
+                "primary": "Основное",
+                "extensions": "Расширения",
+                "settings": "Настройки"
+            },
+            "goToSite": "Перейти на сайт",
+            "logout": "Выйти"
+        },
+        "menu": {
+            "dashboard": "Дашборд",
+            "modules": "Модули",
+            "downloads": "Загрузки",
+            "settings": "Настройки",
+            "general": "Общие",
+            "openmu": "OpenMU",
+            "pages": "Страницы",
+            "blocks": "Боковые блоки",
+            "cache": "Кеш",
+            "languages": "Языки",
+            "scheduler": "Планировщик",
+            "access": "Доступ",
+            "news": "Новости"
+        },
+        "settings": {
+            "subtitle": "Настройки MyOpenMuWeb.",
+            "titles": {
+                "general": "Общие настройки",
+                "openmu": "OpenMU",
+                "blocks": "Боковые блоки",
+                "cache": "Кеш",
+                "languages": "Языки",
+                "scheduler": "Планировщик",
+                "access": "Доступ"
+            },
+            "common": {
+                "save": "Сохранить",
+                "seconds": "сек.",
+                "inherit": "Использовать значение по умолчанию",
+                "defaultValue": "По умолчанию:"
+            },
+            "general": {
+                "theme": "Активная тема",
+                "timezone": "Часовой пояс",
+                "timezoneHelp": "Например: Europe/Prague."
+            },
+            "openmu": {
+                "apiUrl": "Admin API URL",
+                "newToken": "Новый API token",
+                "tokenHelp": "Оставьте пустым, чтобы сохранить текущий token.",
+                "gameHost": "Game Server host",
+                "save": "Проверить и сохранить"
+            },
+            "blocks": {
+                "accountMenu": "Меню аккаунта",
+                "serverInfo": "Информация о сервере",
+                "siginForm": "Форма авторизации",
+                "rankingInfo": "Мини-рейтинг",
+                "rankingRows": "Строк в мини-рейтинге",
+                "behavior": "Отображение блоков",
+                "serverCache": "Кеш блока «Информация о сервере»",
+                "rankingCache": "Кеш мини-рейтинга",
+                "lifetime": "Время жизни кеша"
+            },
+            "cache": {
+                "lifetime": "Время жизни кеша по умолчанию",
+                "lifetimeHelp": "В секундах. 0 — без срока до ручной очистки.",
+                "maintenance": "Очистка",
+                "prune": "Удалить просроченный кеш",
+                "clear": "Очистить весь кеш"
+            },
+            "languages": {
+                "default": "Язык по умолчанию",
+                "cookieLifetime": "Срок cookie выбора языка",
+                "cookieHelp": "В секундах. Значение должно быть больше нуля.",
+                "installed": "Установленные языки",
+                "localeMissing": "html locale не указан",
+                "defaultBadge": "по умолчанию"
+            },
+            "scheduler": {
+                "cron": "Cron",
+                "cronHelp": "Добавьте одну строку в crontab пользователя, под которым разрешён запуск PHP проекта:",
+                "lastRun": "Последний запуск",
+                "never": "ещё не запускался",
+                "state": "Состояние",
+                "healthy": "работает",
+                "unhealthy": "нет heartbeat",
+                "mode": "Режим выполнения",
+                "request": "При посещениях сайта",
+                "requestHelp": "Если посетителей нет, выполнение может задерживаться.",
+                "cronModeHelp": "Один общий cron запускает планировщик каждую минуту.",
+                "tasks": "Зарегистрированные задачи",
+                "task": "Задача",
+                "owner": "Владелец",
+                "interval": "Интервал",
+                "lastSuccess": "Последний успех",
+                "error": "Ошибка",
+                "noTasks": "Задачи пока не зарегистрированы."
+            },
+            "access": {
+                "title": "Административный доступ",
+                "pathHelp": "Адрес генерируется Core. Вручную задать административный path нельзя.",
+                "currentPath": "Текущий адрес",
+                "rateTitle": "Защита административного входа",
+                "rateLimit": "Лимит попыток",
+                "rateWindow": "Окно rate-limit",
+                "rotateConfirm": "Подтверждаю генерацию нового адреса админки.",
+                "rotate": "Сгенерировать новый адрес"
+            },
+            "errors": {
+                "invalidTheme": "Выберите установленную тему.",
+                "invalidTimezone": "Выберите корректный часовой пояс.",
+                "invalidBlockState": "Некорректное состояние бокового блока.",
+                "invalidRows": "Количество строк должно быть положительным числом.",
+                "invalidCacheLifetime": "Время жизни кеша должно быть целым числом не меньше нуля.",
+                "invalidLanguage": "Некорректный язык.",
+                "languageNotInstalled": "Выберите установленный язык.",
+                "invalidCookieLifetime": "Срок cookie должен быть положительным целым числом.",
+                "invalidSchedulerMode": "Выберите корректный режим планировщика.",
+                "cachePruneFailed": "Не удалось удалить весь просроченный кеш.",
+                "cacheClearFailed": "Не удалось полностью очистить кеш.",
+                "invalidAction": "Некорректное действие.",
+                "confirmAdminPathRotation": "Подтвердите генерацию нового адреса админки.",
+                "invalidExternalUrl": "Укажите корректный внешний HTTP/HTTPS URL.",
+                "invalidDownloadName": "Название файла на языке по умолчанию обязательно и должно быть не длиннее 120 символов.",
+                "invalidDownloadSize": "Размер файла должен быть не длиннее 64 символов.",
+                "invalidRateLimit": "Лимит попыток должен быть положительным целым числом.",
+                "invalidRateWindow": "Окно rate-limit должно быть положительным целым числом.",
+                "invalidLengthRange": "Диапазон длины заполнен некорректно.",
+                "resetClassesMissing": "В Reset не настроены классы персонажей.",
+                "tooManyResetRanges": "Слишком много диапазонов Reset.",
+                "invalidResetPoints": "Очки Reset должны быть целым числом не меньше нуля.",
+                "invalidResetLevel": "Требуемый уровень Reset должен быть положительным целым числом.",
+                "invalidResetRange": "Диапазоны Reset заполнены некорректно или пересекаются.",
+                "invalidResetZen": "Стоимость Reset должна быть целым числом не меньше нуля.",
+                "resetRangeRequired": "Должен остаться хотя бы один диапазон Reset.",
+                "invalidStatMaximum": "Максимум характеристики должен быть целым числом не меньше нуля.",
+                "invalidWarpIndexes": "WarpInfo Index должны быть целыми неотрицательными числами.",
+                "warpIndexRequired": "Укажите хотя бы один WarpInfo Index.",
+                "invalidCacheTarget": "Некорректная цель кеширования.",
+                "tooManyDownloadGroups": "Слишком много групп загрузок.",
+                "tooManyDownloadItems": "Слишком много файлов загрузок.",
+                "tooManyDownloadLinks": "Слишком много зеркал загрузки.",
+                "invalidDownloadGroup": "Некорректные данные группы загрузок.",
+                "invalidDownloadItem": "Некорректные данные файла загрузки.",
+                "invalidDownloadTitle": "Название группы на языке по умолчанию обязательно и должно быть не длиннее 120 символов.",
+                "invalidDownloadDescription": "Описание загрузки должно быть не длиннее 1000 символов.",
+                "invalidDownloadVersion": "Версия должна быть не длиннее 64 символов.",
+                "invalidDownloadDate": "Указана некорректная дата обновления.",
+                "invalidDownloadChecksum": "SHA-256 должен быть пустым или содержать ровно 64 шестнадцатеричных символа.",
+                "invalidDownloadMirror": "Для зеркала нужно указать название и корректный URL допустимой длины.",
+                "downloadMirrorRequired": "У активного файла должно быть хотя бы одно зеркало загрузки.",
+                "invalidDownloadId": "Некорректный идентификатор элемента загрузки.",
+                "duplicateDownloadId": "Идентификаторы групп и файлов загрузки должны быть уникальны.",
+                "invalidDownloadOrder": "Порядок загрузки должен быть положительным целым числом.",
+                "invalidNewsLimit": "Количество новостей должно быть целым числом от 1 до 20.",
+                "tooManyNewsSources": "Можно настроить не более 5 источников новостей.",
+                "invalidNewsSource": "Некорректные данные источника новостей.",
+                "invalidNewsSourceType": "Выберите поддерживаемый тип источника новостей.",
+                "newsSourceUrlRequired": "Для активного источника укажите URL.",
+                "invalidNewsSourceUrl": "Укажите корректный публичный HTTP/HTTPS URL источника новостей.",
+                "invalidNewsSourceId": "Некорректный идентификатор источника новостей.",
+                "duplicateNewsSourceId": "Идентификаторы источников новостей должны быть уникальны."
+            }
+        },
+        "pageSettings": {
+            "title": "Страницы",
+            "subtitle": "Настройки страниц и встроенных функций сайта.",
+            "tabs": {
+                "main": "Главная",
+                "ranking-character": "Рейтинг персонажей",
+                "ranking-guild": "Рейтинг гильдий",
+                "downloads": "Загрузки",
+                "about": "О сервере",
+                "character": "Персонаж",
+                "guild": "Гильдия",
+                "signin": "Вход",
+                "signup": "Регистрация",
+                "change-password": "Смена пароля",
+                "reset": "Reset",
+                "addstats": "Add Stats",
+                "teleport": "Teleport"
+            },
+            "common": {
+                "save": "Сохранить",
+                "content": "Параметры страницы",
+                "cache": "Кеширование",
+                "rows": "Количество строк",
+                "inherit": "Использовать глобальное значение",
+                "lifetime": "Время жизни кеша",
+                "defaultValue": "Глобальное значение:",
+                "min": "Мин.",
+                "max": "Макс.",
+                "window": "Окно, сек.",
+                "limit": "Лимит попыток",
+                "remove": "Удалить",
+                "addRowHelp": "Последняя пустая строка используется для добавления новой записи.",
+                "seconds": "сек."
+            },
+            "main": {
+                "news": "Новости",
+                "help": "Добавьте до 5 внешних источников. Поддерживаются RSS 2.0, Atom и JSON Feed; режим «Автоматически» определяет формат по содержимому.",
+                "limit": "Количество новостей",
+                "source": "Источник",
+                "newSource": "Новый источник",
+                "enabled": "Активен",
+                "type": "Тип",
+                "url": "URL источника",
+                "types": {
+                    "auto": "Автоматически",
+                    "rss": "RSS 2.0",
+                    "atom": "Atom",
+                    "json-feed": "JSON Feed"
+                }
+            },
+            "downloads": {
+                "groups": "Группы загрузок",
+                "help": "Объединяйте загрузки в группы. Названия групп, файлов и описания можно перевести для каждого установленного языка.",
+                "group": "Группа",
+                "newGroup": "Новая группа",
+                "newGroupHelp": "Группу и при необходимости первый файл можно создать одним сохранением.",
+                "enabled": "Активно",
+                "order": "Порядок",
+                "title": "Название группы",
+                "defaultLanguage": "язык по умолчанию",
+                "item": "Файл",
+                "newItem": "Новый файл",
+                "name": "Название файла",
+                "description": "Описание",
+                "version": "Версия",
+                "size": "Размер",
+                "updatedAt": "Обновлено",
+                "sha256": "SHA-256",
+                "links": "Зеркала загрузки",
+                "mirrorName": "Название зеркала",
+                "newMirror": "Новое зеркало",
+                "removeGroup": "Удалить группу",
+                "removeItem": "Удалить файл"
+            },
+            "signin": {
+                "notice": "Эти ограничения применяются и к боковой форме авторизации.",
+                "login": "Логин",
+                "password": "Пароль",
+                "accountLimit": "Лимит на аккаунт",
+                "ipLimit": "Лимит на IP"
+            },
+            "signup": {
+                "login": "Логин",
+                "password": "Пароль",
+                "email": "Email"
+            },
+            "changePassword": {
+                "password": "Новый пароль"
+            },
+            "reset": {
+                "ranges": "Диапазоны Reset",
+                "help": "Диапазоны применяются по текущему количеству Reset персонажа. Раскройте диапазон, чтобы изменить его параметры или пометить на удаление.",
+                "rangeTitle": "Reset {min}–{max}",
+                "rangeMeta": "Уровень {level} · {zen} Zen",
+                "level": "Уровень",
+                "resetMin": "Reset от",
+                "resetMax": "Reset до",
+                "zen": "Zen × (Reset + 1)",
+                "resetStats": "Сбрасывать характеристики",
+                "addPoints": "Начислять очки",
+                "classPoints": "Очков за Reset по классу",
+                "removeRange": "Удалить этот диапазон при сохранении",
+                "newRange": "Добавить диапазон",
+                "newRangeHelp": "Заполните поля и сохраните настройки."
+            },
+            "addstats": {
+                "strength": "Strength",
+                "agility": "Agility",
+                "vitality": "Vitality",
+                "energy": "Energy",
+                "leadership": "Leadership",
+                "help": "Максимально допустимое итоговое значение характеристики."
+            },
+            "teleport": {
+                "help": "Выберите доступные точки телепорта. Названия загружаются напрямую из OpenMU; в account.json сохраняются только authoritative WarpInfo Index.",
+                "catalogUnavailable": "Не удалось загрузить каталог телепортов из OpenMU. Сохранённые индексы показаны без названий и не будут потеряны.",
+                "index": "WarpInfo Index: {index}",
+                "dependsOnConfig": "локация зависит от конфигурации сервера",
+                "unknown": "WarpInfo {index}",
+                "noOptions": "В OpenMU не найдено доступных точек телепорта."
+            }
+        },
+        "accessLogin": {
+            "title": "администратор",
+            "heading": "Вход администратора",
+            "description": "Введите токен, созданный установщиком.",
+            "token": "Токен администратора",
+            "submit": "Войти",
+            "invalidToken": "Неверный токен администратора.",
+            "tooManyAttempts": "Слишком много попыток входа."
+        },
+        "dashboard": {
+            "title": "Дашборд",
+            "subtitle": "Состояние MyOpenMuWeb и его интеграций.",
+            "system": "Система",
+            "theme": "Тема",
+            "integrations": "Интеграции",
+            "connected": "Подключено",
+            "available": "Доступно",
+            "error": "Ошибка",
+            "gameServers": "Игровые серверы",
+            "serverId": "Server ID",
+            "noServers": "Нет данных о доступных игровых серверах.",
+            "modules": "Модули",
+            "open": "Открыть",
+            "installed": "Установлено",
+            "enabled": "Активно",
+            "disabled": "Отключено",
+            "problems": "Проблемы",
+            "databaseCheckFailed": "Проверка PostgreSQL не прошла.",
+            "apiCheckFailed": "Проверка OpenMU API не прошла.",
+            "serverLoadFailed": "Не удалось загрузить состояние игровых серверов."
+        },
+        "modules": {
+            "title": "Модули",
+            "subtitle": "Установленные модули MyOpenMuWeb.",
+            "install": "Установить модуль",
+            "module": "Модуль",
+            "version": "Версия",
+            "state": "Состояние",
+            "emptyTitle": "Модули не установлены",
+            "emptyText": "Установленные модули появятся здесь.",
+            "registryError": "Реестр модуля сообщает об ошибке."
+        },
+        "moduleInstall": {
+            "title": "Установить модуль",
+            "subtitle": "Безопасная установка ZIP-пакета через существующий module engine.",
+            "back": "К модулям",
+            "package": "ZIP-пакет",
+            "maxSize": "Максимальный размер пакета, принимаемый движком: {size} МБ.",
+            "shaHelp": "Хеш должен быть получен из доверенного источника. Файл не устанавливается, если SHA-256 не совпадает.",
+            "submit": "Проверить и установить",
+            "failed": "Не удалось установить модуль.",
+            "technicalDetails": "Технические подробности"
+        },
+        "module": {
+            "information": "Информация",
+            "version": "Версия",
+            "state": "Состояние",
+            "enable": "Включить",
+            "disable": "Отключить",
+            "actionUnavailable": "Для текущего состояния действие недоступно.",
+            "dependencyActionBlocked": "Действие заблокировано зависимостями модуля.",
+            "dependencies": "Зависимости",
+            "notInstalled": "не установлен",
+            "noRequiredDependencies": "Обязательных зависимостей нет.",
+            "optional": "Опциональные",
+            "dependents": "Зависят от этого модуля",
+            "migrations": "Миграции",
+            "noMigrations": "Выполненных миграций нет.",
+            "settings": "Настройки модуля",
+            "settingsHelp": "Текущая зарегистрированная конфигурация. Редактирование будет подключено отдельным безопасным контрактом.",
+            "maintenance": "Обслуживание",
+            "update": "Обновление",
+            "newPackage": "Новый ZIP-пакет",
+            "updatePackageHelp": "До {size} МБ. Версия должна быть новее установленной.",
+            "verifyUpdate": "Проверить и обновить",
+            "disableBeforeUpdate": "Перед обновлением модуль необходимо отключить.",
+            "rollback": "Откат",
+            "rollbackHelp": "Восстановить последнюю сохранённую версию. Движок сам проверит безопасность миграций и зависимостей.",
+            "confirmRollback": "Подтверждаю откат модуля.",
+            "rollbackButton": "Откатить",
+            "noRollbackPoint": "Точка отката отсутствует.",
+            "disableBeforeRollback": "Перед откатом модуль необходимо отключить.",
+            "uninstall": "Удаление",
+            "preserveData": "Удалить модуль, сохранить его данные.",
+            "purgeData": "Удалить модуль и полностью удалить его данные.",
+            "confirmUninstall": "Подтверждаю удаление модуля.",
+            "uninstallButton": "Удалить модуль",
+            "uninstallUnavailable": "Удаление сейчас недоступно.",
+            "disableBeforeUninstall": "Перед удалением модуль необходимо отключить.",
+            "requiredBy": "Модуль требуется установленным модулям: {modules}.",
+            "operationFailed": "Не удалось выполнить операцию с модулем.",
+            "registryError": "Реестр модуля сообщает об ошибке.",
+            "technicalDetails": "Технические подробности",
+            "errors": {
+                "notFound": "Модуль не найден.",
+                "unknownAction": "Неизвестное действие с модулем.",
+                "confirmDangerous": "Подтвердите опасное действие.",
+                "selectPackage": "Выберите ZIP-пакет модуля.",
+                "temporaryUnavailable": "Временный файл загруженного модуля недоступен.",
+                "invalidUploadSource": "Некорректный источник загруженного файла модуля.",
+                "uploadTooLarge": "ZIP-пакет модуля превышает допустимый размер загрузки.",
+                "uploadPartial": "ZIP-пакет модуля был загружен не полностью.",
+                "uploadNoTemp": "На сервере отсутствует каталог временных файлов.",
+                "uploadWriteFailed": "Сервер не смог записать загруженный ZIP-пакет.",
+                "uploadExtension": "Загрузка ZIP-пакета остановлена расширением PHP.",
+                "uploadFailed": "Не удалось загрузить ZIP-пакет модуля.",
+                "installedIdInvalid": "Установленный модуль не содержит корректный идентификатор."
+            }
+        },
+        "moduleStates": {
+            "installed": "Установлен",
+            "enabled": "Активен",
+            "disabled": "Отключён",
+            "incompatible": "Несовместим",
+            "broken": "Ошибка"
+        },
+        "migrationStates": {
+            "running": "Выполняется",
+            "applied": "Применена",
+            "failed": "Ошибка"
+        }
+    },
+    "body": {
+        "template": {
+            "header": {
+                "nav": {
+                    "main": "Главная",
+                    "account": "Аккаунт",
+                    "ranking": "Рейтинг",
+                    "downloads": "Загрузки",
+                    "about": "О сервере"
+                },
+                "sigin": "Вход",
+                "signup": "Регистрация"
+            },
+            "main": {},
+            "footer": {
+                "langugage": {
+                    "lang": "Язык"
+                }
+            }
+        },
+        "block": {
+            "accountMenu": {
+                "title": "Личный кабинет",
+                "charNotSelect": "Персонаж не выбран",
+                "nav": {
+                    "user": {
+                        "information": "Информация",
+                        "changepass": "Сменить пароль"
+                    },
+                    "character": {
+                        "reset": "Ресет",
+                        "addstats": "Распределить статы",
+                        "teleport": "Телепорт"
+                    }
+                },
+                "logout": "Выход"
+            },
+            "serverInfo": {
+                "status": {
+                    "online": "Включен",
+                    "offline": "Выключен"
+                }
+            },
+            "siginForm": {
+                "title": "Авторизация",
+                "subtitle": "Регистрация",
+                "form": {
+                    "username": "Логин",
+                    "password": "Пароль",
+                    "submit": "Вход",
+                    "register": "Регистрация"
+                }
+            },
+            "rankingInfo": {
+                "title": "Рейтинг",
+                "subtitle": "Больше",
+                "table": {
+                    "empty": "Рейтинг пуст",
+                    "rank": "#",
+                    "name": "Имя",
+                    "level": "Уровень",
+                    "reset": "Ресет"
+                },
+                "lifetime": "Обновлено в %s"
+            }
+        },
+        "page": {
+            "main": {
+                "title": "Новости",
+                "authorPrefix": "Добавил",
+                "empty": "Новости пока недоступны."
+            },
+            "ranking": {
+                "character": {
+                    "title": "Рейтинг",
+                    "subtitle": "Персонажи",
+                    "table": {
+                        "rank": "#",
+                        "character": "Персонаж",
+                        "class": "Класс",
+                        "level": "Уровень",
+                        "reset": "Ресет",
+                        "empty": "Рейтинг пуст"
+                    },
+                    "lifetime": "Обновлено в %s"
+                },
+                "guild": {
+                    "title": "Рейтинг",
+                    "subtitle": "Гильдии",
+                    "table": {
+                        "rank": "#",
+                        "name": "Название",
+                        "score": "Очки",
+                        "members": "Участников",
+                        "empty": "Рейтинг пуст"
+                    },
+                    "lifetime": "Обновлено в %s"
+                }
+            },
+            "downloads": {
+                "title": "Загрузки",
+                "download": "Скачать",
+                "version": "Версия",
+                "size": "Размер",
+                "updated": "Обновлено",
+                "sha256": "SHA-256",
+                "empty": "Файлы для загрузки пока не добавлены."
+            },
+            "about": {
+                "title": "О сервере",
+                "status": {
+                    "online": "Включен",
+                    "offline": "Выключен"
+                },
+                "info": {
+                    "max_level": "Максимальный уровень",
+                    "max_master_level": "Максимальный Мастер уровень",
+                    "experience": "Опыт",
+                    "min_monster_level_up_master_level": "Минимальный уровень монстров для получения Мастер опыта",
+                    "maximum_zen_in_inventory": "Максимум zen в инвенторе",
+                    "maximum_zen_in_vault": "Максимум zen в тайнике",
+                    "max_character": "Персонажей на одном аккаунте",
+                    "max_character_party": "Персонажей в пати",
+                    "expires_drop_item": "Время жизни выпавших вещей"
+                },
+                "lifetime": "Обновлено в %s"
+            },
+            "character": {
+                "title": "Персонаж",
+                "name": "Имя",
+                "class": "Класс",
+                "guild": "Гильдия",
+                "noguild": "Не в гильдии",
+                "level": "Уровень",
+                "resets": "Ресет",
+                "strength": "Сила",
+                "agility": "Ловкость",
+                "vitality": "Живучесть",
+                "energy": "Энергия",
+                "leadership": "Команда",
+                "lifetime": "Обновлено в %s"
+            },
+            "guild": {
+                "title": "Гильдия",
+                "info": {
+                    "name": "Название",
+                    "master": "Мастер",
+                    "members": "Участников",
+                    "alliance": "Альянс",
+                    "score": "Очки"
+                },
+                "member_guild": "Участники гильдии",
+                "status": {
+                    "1": "Member",
+                    "2": "Guild Master"
+                },
+                "table": {
+                    "rank": "#",
+                    "character": "Персонаж",
+                    "class": "Класс",
+                    "level": "Уровень",
+                    "reset": "Ресет",
+                    "status": "Должность"
+                },
+                "lifetime": "Обновлено в %s"
+            },
+            "signup": {
+                "title": "Регистрация",
+                "subtitle": "Новый аккаунт!",
+                "form": {
+                    "loginName": {
+                        "label": "Имя пользователя",
+                        "help": "Ваше имя пользователя должено состоять из %d-%d латинских символов и цифр.",
+                        "alert": "Имя пользователя указано некорректно."
+                    },
+                    "password": {
+                        "label": "Пароль",
+                        "help": "Ваш пароль должен состоять из %d-%d латинских символов, не должен содержать пробелов, специальных символов или эмодзи.",
+                        "alert": "Пароль указан некорректно."
+                    },
+                    "email": {
+                        "label": "Почта",
+                        "help": "Действующий адрес электронной почты",
+                        "alert": "Адрес электронной почты указан некорректно."
+                    },
+                    "button": {
+                        "submit": "Зарегистрироваться"
+                    }
+                }
+            },
+            "sigin": {
+                "title": "Авторизация",
+                "form": {
+                    "loginName": {
+                        "label": "Имя пользователя",
+                        "alert": "Имя пользователя указано некорректно."
+                    },
+                    "password": {
+                        "label": "Пароль",
+                        "alert": "Пароль указан некорректно."
+                    },
+                    "button": {
+                        "submit": "Вход"
+                    }
+                }
+            },
+            "account": {
+                "nav": {
+                    "user": {
+                        "information": "Информация",
+                        "changepass": "Сменить пароль"
+                    },
+                    "character": {
+                        "reset": "Ресет",
+                        "addstats": "Распределить статы",
+                        "teleport": "Телепорт"
+                    }
+                },
+                "information": {
+                    "title": "Информация",
+                    "subtitle": "Аккаунт",
+                    "loginName": "Имя пользователя",
+                    "email": "Адрес электронной почты",
+                    "emailempty": "Не указан",
+                    "registrationDate": "Дата регистрации",
+                    "allcharacter": "Все персонажи"
+                },
+                "changepass": {
+                    "title": "Сменить пароль",
+                    "subtitle": "Аккаунт",
+                    "form": {
+                        "password": {
+                            "label": "Текущий пароль",
+                            "help": "Действующий пароль от аккаунта."
+                        },
+                        "newpassword": {
+                            "label": "Новый пароль"
+                        },
+                        "renewpassword": {
+                            "label": "Повторите новый пароль",
+                            "help": "Ваш пароль должен состоять из %d-%d латинских символов, не должен содержать пробелов, специальных символов или эмодзи."
+                        },
+                        "button": {
+                            "submit": "Сменить пароль"
+                        }
+                    }
+                },
+                "reset": {
+                    "title": "Ресет",
+                    "subtitle": "Персонаж",
+                    "description": "Когда ваш персонаж достигает нужного уровня для Ресета, ему необходимо сбросить уровень. Это позволит перейти на следующий этап прокачки персонажа. С каждым ресетом Ваш персонаж станет сильнее, а прокачка уровня - проще.",
+                    "requirementsforreset": "Для выполнение ресета, необходимо:",
+                    "resetforreset": "Иметь ресет %d (%d) или более;",
+                    "levelforreset": "Уровень персонажа %d (%d);",
+                    "zenforreset": "Zen %s (%s);",
+                    "rewardforreset": "В награду за ресет вы получаете:",
+                    "rewardpoint": " %d свободных поинтов;",
+                    "form": {
+                        "button": {
+                            "submit": "Сделать ресет!"
+                        }
+                    }
+                },
+                "addstats": {
+                    "title": "Распределить статы",
+                    "subtitle": "Персонаж",
+                    "description": "Распределение статов значительно облегчает вам начисление статов вашему персонажу. Если у вас много свободных статов, то здесь вы сможете сразу начислить их в необходимом количестве.",
+                    "form": {
+                        "table": {
+                            "leveluppoints": "Свободные поинты: %s",
+                            "strength": "Сила: %s",
+                            "agility": "Ловкость: %s",
+                            "vitality": "Живучесть: %s",
+                            "energy": "Энергия: %s",
+                            "leadership": "Команда: %s"
+                        },
+                        "button": {
+                            "submit": "Распределить"
+                        }
+                    }
+                },
+                "teleport": {
+                    "title": "Телепорт",
+                    "subtitle": "Персонаж",
+                    "description": "С помощью телепортации вы можете перенести вашего персонажа на любую карту, которая доступна для перемещения.",
+                    "form": {
+                        "select": {
+                            "label": "Локация"
+                        },
+                        "button": {
+                            "submit": "Переместить"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "http": {
+        "notFound": "Страница не найдена.",
+        "methodNotAllowed": "Метод не разрешён.",
+        "invalidCsrf": "Некорректный CSRF-токен.",
+        "internalServerError": "Внутренняя ошибка сервера."
+    },
+    "install": {
+        "title": "Установка MyOpenMuWeb",
+        "subtitle": "Установка CMS для OpenMU",
+        "language": {
+            "title": "Язык установки",
+            "description": "Выберите язык мастера установки. Это не меняет язык сайта по умолчанию.",
+            "current": "Текущий язык"
+        },
+        "steps": {
+            "requirements": "Требования",
+            "database": "PostgreSQL",
+            "api": "OpenMU API",
+            "complete": "Готово"
+        },
+        "common": {
+            "back": "Назад",
+            "edit": "Изменить",
+            "continue": "Продолжить",
+            "test": "Проверить",
+            "install": "Установить",
+            "ok": "OK",
+            "fail": "FAIL"
+        },
+        "requirements": {
+            "title": "Проверка хоста",
+            "description": "Установщик проверяет только то, что требуется текущему движку.",
+            "labels": {
+                "php": "PHP >= {version}",
+                "literal": "{value}",
+                "coreFunctions": "Базовые функции PHP",
+                "write": "Запись: {path}"
+            },
+            "details": {
+                "value": "{value}",
+                "available": "доступно",
+                "missing": "не установлено",
+                "enabled": "включено",
+                "disabled": "выключено",
+                "localHttp": "локальный HTTP разрешён",
+                "httpsRequired": "требуется HTTPS",
+                "writable": "доступна",
+                "notWritable": "нет прав на запись",
+                "missingFunctions": "отсутствуют: {functions}"
+            }
+        },
+        "database": {
+            "title": "OpenMU PostgreSQL",
+            "description": "Проверяется подключение и наличие таблиц OpenMU, которые использует CMS.",
+            "host": "Host",
+            "port": "Port",
+            "database": "Database",
+            "user": "User",
+            "password": "Password",
+            "passwordStored": "Пароль сохранён только во временной серверной сессии установщика.",
+            "testConnection": "Проверить подключение"
+        },
+        "api": {
+            "title": "OpenMU Server API",
+            "description": "API key проверяется через официальный Admin API. Адрес Game Server используется для TCP-проверки портов, которые CMS получает из OpenMU DB.",
+            "apiUrl": "Admin API URL",
+            "apiKey": "API key",
+            "gameHost": "Game Server host",
+            "keyStored": "API key сохранён только во временной серверной сессии установщика.",
+            "testApi": "Проверить API"
+        },
+        "complete": {
+            "title": "Установка успешно завершена",
+            "description": "Сохраните токен сейчас. В конфигурации хранится только его SHA-256 hash.",
+            "adminAddress": "Адрес админки",
+            "adminToken": "Токен администратора",
+            "goSite": "Перейти на сайт",
+            "goAdmin": "Перейти в админку"
+        },
+        "messages": {
+            "requirementsFix": "Сначала исправьте обязательные требования хоста.",
+            "requirementsPassed": "Все обязательные требования хоста выполнены.",
+            "databaseVerified": "Подключение к OpenMU PostgreSQL подтверждено.",
+            "databaseTestFirst": "Сначала проверьте подключение к PostgreSQL.",
+            "apiVerified": "OpenMU Admin API подтверждён.",
+            "apiTestFirst": "Сначала проверьте OpenMU Admin API.",
+            "finalCheckFailed": "Финальная проверка установки не прошла. Конфигурация не сохранена."
+        },
+        "errors": {
+            "invalidAction": "Некорректное действие установщика.",
+            "operationFailed": "Не удалось выполнить операцию установки.",
+            "invalidDatabase": "Некорректные параметры подключения к PostgreSQL.",
+            "databaseUnavailable": "PostgreSQL недоступен по указанному Host/Port.",
+            "databaseAuthFailed": "PostgreSQL отклонил имя пользователя или пароль.",
+            "databaseMissing": "Указанная база данных PostgreSQL не существует.",
+            "databaseConnectionFailed": "Не удалось установить соединение с PostgreSQL.",
+            "databaseConnectionFailedState": "Не удалось установить соединение с PostgreSQL (SQLSTATE {state}).",
+            "databaseOpenMuTable": "Соединение с PostgreSQL установлено, но OpenMU-проверка не прошла для таблицы {table}.",
+            "invalidApi": "Некорректные параметры OpenMU Admin API.",
+            "invalidGameServerHost": "Некорректный адрес Game Server.",
+            "apiRequestFailed": "Не удалось выполнить запрос к OpenMU Admin API.",
+            "apiInvalidJson": "OpenMU Admin API вернул некорректный JSON.",
+            "apiContractMismatch": "Ответ статуса OpenMU Admin API не соответствует ожидаемому контракту."
+        }
+    }
+}

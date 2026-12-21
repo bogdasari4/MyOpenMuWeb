@@ -1,0 +1,15 @@
+{
+    "accountMenu": {
+        "enabled": true
+    },
+    "serverInfo": {
+        "enabled": true
+    },
+    "siginForm": {
+        "enabled": true
+    },
+    "rankingInfo": {
+        "enabled": true,
+        "rows": 5
+    }
+}

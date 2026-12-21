@@ -1,0 +1,23 @@
+{% include 'Pages/Account.html' %}
+{% set info = page.account.information %}
+<div class="form-shell">
+    <ul class="list-group list-group-flush detail-list">
+        <li class="list-group-item"><span>{{ page.account.text.loginName }}</span><strong>{{ info.loginName }}</strong></li>
+        <li class="list-group-item"><span>{{ page.account.text.email }}</span><span>{{ info.email }}</span></li>
+        <li class="list-group-item"><span>{{ page.account.text.registrationDate }}</span><span>{{ info.registrationDate }}</span></li>
+        {% if info.chars %}
+            <li class="list-group-item">
+                <span>{{ page.account.text.allcharacter }}</span>
+                <div class="account-character-list">
+                    {% for char in info.chars %}
+                        <form method="post" action="{{ url('/account/select-character') }}">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                            <input type="hidden" name="character" value="{{ char }}">
+                            <button type="submit" class="btn btn-link p-0 theme-link">{{ char }}</button>
+                        </form>
+                    {% endfor %}
+                </div>
+            </li>
+        {% endif %}
+    </ul>
+</div>

@@ -1,0 +1,29 @@
+{% set main = page.main %}
+<h1 class="title">{{ main.text.title }}</h1>
+
+<div class="news">
+    {% for item in main.items %}
+        <article class="d-flex item">
+            {% if item.media %}
+                <div class="image">
+                    <img class="border border-3 rounded-circle" src="{{ item.media }}" alt="" loading="lazy">
+                </div>
+            {% endif %}
+            <div class="ms-3 w-100">
+                <h2 class="h4 border-bottom border-light pb-3 mb-3">
+                    {% if item.link %}<a href="{{ item.link }}" class="link text-decoration-none">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+                </h2>
+                {% if item.description %}<div class="description border-bottom pb-3">{{ item.description }}</div>{% endif %}
+                {% if item.author or item.date %}
+                    <div class="pt-2 news-meta">
+                        {% if item.author %}{{ main.text.authorPrefix }} <span class="text-custom-1">{{ item.author }}</span>{% endif %}
+                        {% if item.author and item.date %}<span aria-hidden="true"> · </span>{% endif %}
+                        {% if item.date %}<time>{{ item.date }}</time>{% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </article>
+    {% else %}
+        <div class="news-empty">{{ main.text.empty }}</div>
+    {% endfor %}
+</div>

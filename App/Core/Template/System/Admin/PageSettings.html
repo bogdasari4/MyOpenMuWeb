@@ -1,0 +1,364 @@
+{% extends '@system/Admin/Layout.html' %}
+{% set ps = page.admin.pageSettings %}
+{% set t = ps.text %}
+{% set id = ps.page %}
+
+{% block title %}MyOpenMuWeb — {{ t.tabs[id] }}{% endblock %}
+{% block admin_title %}{{ t.title }} — {{ t.tabs[id] }}{% endblock %}
+{% block admin_subtitle %}<p class="admin-muted mb-0">{{ t.subtitle }}</p>{% endblock %}
+
+{% block admin_content %}
+<nav class="admin-tabs admin-tabs--scroll" aria-label="{{ t.title }}">
+    {% for tab in ps.tabs %}<a class="admin-tab{% if tab.id == id %} active{% endif %}" href="{{ url(tab.link) }}">{{ tab.name }}</a>{% endfor %}
+</nav>
+{% if ps.error %}<div class="alert alert-danger admin-alert" role="alert">{{ ps.error }}</div>{% endif %}
+
+{% if id == 'main' %}
+<section class="admin-card admin-section-card">
+    <h2 class="admin-card-title">{{ t.main.news }}</h2>
+    <p class="admin-muted">{{ t.main.help }}</p>
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="content">
+        <div>
+            <label class="form-label" for="page-main-news-limit">{{ t.main.limit }}</label>
+            <input class="form-control" id="page-main-news-limit" type="number" min="1" max="20" name="news[limit]" value="{{ ps.data.news.limit }}" required>
+        </div>
+        <div class="admin-news-sources">
+            {% for source in ps.data.news.sources %}
+                {% set sourceIndex = loop.index0 %}
+                <details class="admin-news-source" open>
+                    <summary>{{ t.main.source }} {{ loop.index }}{% if source.url %} · {{ source.url }}{% endif %}</summary>
+                    <div class="admin-news-source__body admin-form-stack">
+                        <input type="hidden" name="news[sources][{{ sourceIndex }}][id]" value="{{ source.id }}">
+                        <label class="form-check"><input class="form-check-input" type="checkbox" name="news[sources][{{ sourceIndex }}][enabled]" value="1"{% if source.enabled %} checked{% endif %}><span class="form-check-label">{{ t.main.enabled }}</span></label>
+                        <div class="admin-grid-2">
+                            <div><label class="form-label" for="news-source-type-{{ sourceIndex }}">{{ t.main.type }}</label><select class="form-select" id="news-source-type-{{ sourceIndex }}" name="news[sources][{{ sourceIndex }}][type]">{% for type in ps.data.news.types %}<option value="{{ type }}"{% if source.type == type %} selected{% endif %}>{{ t.main.types[type] }}</option>{% endfor %}</select></div>
+                            <div><label class="form-label" for="news-source-url-{{ sourceIndex }}">{{ t.main.url }}</label><input class="form-control" id="news-source-url-{{ sourceIndex }}" type="url" name="news[sources][{{ sourceIndex }}][url]" value="{{ source.url }}" maxlength="2048"></div>
+                        </div>
+                        <label class="form-check"><input class="form-check-input" type="checkbox" name="news[sources][{{ sourceIndex }}][remove]" value="1"><span class="form-check-label">{{ t.common.remove }}</span></label>
+                    </div>
+                </details>
+            {% endfor %}
+            {% set newSourceIndex = ps.data.news.sources|length %}
+            <details class="admin-news-source admin-news-source--new">
+                <summary>{{ t.main.newSource }}</summary>
+                <div class="admin-news-source__body admin-form-stack">
+                    <input type="hidden" name="news[sources][{{ newSourceIndex }}][id]" value="">
+                    <label class="form-check"><input class="form-check-input" type="checkbox" name="news[sources][{{ newSourceIndex }}][enabled]" value="1"><span class="form-check-label">{{ t.main.enabled }}</span></label>
+                    <div class="admin-grid-2">
+                        <div><label class="form-label" for="news-source-type-new">{{ t.main.type }}</label><select class="form-select" id="news-source-type-new" name="news[sources][{{ newSourceIndex }}][type]">{% for type in ps.data.news.types %}<option value="{{ type }}">{{ t.main.types[type] }}</option>{% endfor %}</select></div>
+                        <div><label class="form-label" for="news-source-url-new">{{ t.main.url }}</label><input class="form-control" id="news-source-url-new" type="url" name="news[sources][{{ newSourceIndex }}][url]" value="" maxlength="2048"></div>
+                    </div>
+                </div>
+            </details>
+        </div>
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+</section>
+{% endif %}
+
+{% if id == 'ranking-character' or id == 'ranking-guild' %}
+<section class="admin-card admin-form-card"><h2 class="admin-card-title">{{ t.common.content }}</h2><form method="post" class="admin-form-stack"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="content"><div><label class="form-label" for="page-ranking-rows">{{ t.common.rows }}</label><input class="form-control" id="page-ranking-rows" type="number" min="1" name="rows" value="{{ ps.data.rows }}" required></div><div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div></form></section>
+{% endif %}
+
+{% if id in ['main','ranking-character','ranking-guild','about','character','guild'] %}
+<section class="admin-card admin-form-card"><h2 class="admin-card-title">{{ t.common.cache }}</h2><form method="post" class="admin-form-stack"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="cache"><label class="form-check"><input class="form-check-input" type="checkbox" name="inherit" value="1"{% if ps.data.cache.inherit %} checked{% endif %}><span class="form-check-label">{{ t.common.inherit }}</span></label><div><label class="form-label" for="page-cache-lifetime">{{ t.common.lifetime }}</label><input class="form-control" id="page-cache-lifetime" type="number" min="0" name="lifetime" value="{{ ps.data.cache.lifetime }}" required><div class="form-text">{{ t.common.defaultValue }} {{ ps.data.cache.defaultLifetime }} {{ t.common.seconds }}</div></div><div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div></form></section>
+{% endif %}
+
+{% if id == 'downloads' %}
+<section class="admin-card admin-section-card">
+    <h2 class="admin-card-title">{{ t.downloads.groups }}</h2>
+    <p class="admin-muted">{{ t.downloads.help }}</p>
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="content">
+
+        <div class="admin-download-groups">
+            {% for group in ps.data.groups %}
+                {% set groupIndex = loop.index0 %}
+                <details class="admin-download-group" open>
+                    <summary>
+                        <span>{{ t.downloads.group }} {{ loop.index }}</span>
+                        <span class="admin-muted">{{ group.title[ps.data.defaultLanguage] ?: group.id }}</span>
+                    </summary>
+                    <div class="admin-download-group__body admin-form-stack">
+                        <input type="hidden" name="groups[{{ groupIndex }}][id]" value="{{ group.id }}">
+                        <div class="admin-field-grid">
+                            <div>
+                                <label class="form-label">{{ t.downloads.order }}</label>
+                                <input class="form-control" type="number" min="1" name="groups[{{ groupIndex }}][order]" value="{{ group.order }}">
+                            </div>
+                            <div class="admin-checkbox-stack">
+                                <label class="form-check"><input class="form-check-input" type="checkbox" name="groups[{{ groupIndex }}][enabled]" value="1"{% if group.enabled %} checked{% endif %}><span class="form-check-label">{{ t.downloads.enabled }}</span></label>
+                                <label class="form-check"><input class="form-check-input" type="checkbox" name="groups[{{ groupIndex }}][remove]" value="1"><span class="form-check-label">{{ t.downloads.removeGroup }}</span></label>
+                            </div>
+                        </div>
+
+                        <h3 class="admin-section-label">{{ t.downloads.title }}</h3>
+                        <div class="admin-field-grid">
+                            {% for language in ps.data.languages %}
+                                <div>
+                                    <label class="form-label">{{ language.name }}{% if language.code == ps.data.defaultLanguage %} · {{ t.downloads.defaultLanguage }}{% endif %}</label>
+                                    <input class="form-control" type="text" name="groups[{{ groupIndex }}][title][{{ language.code }}]" value="{{ group.title[language.code] }}" maxlength="120">
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="admin-download-items">
+                            {% for item in group.items %}
+                                {% set itemIndex = loop.index0 %}
+                                <details class="admin-download-item" open>
+                                    <summary>
+                                        <span>{{ t.downloads.item }} {{ loop.index }}</span>
+                                        <span class="admin-muted">{{ item.name[ps.data.defaultLanguage] ?: item.id }}</span>
+                                    </summary>
+                                    <div class="admin-download-item__body admin-form-stack">
+                                        <input type="hidden" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][id]" value="{{ item.id }}">
+                                        <div class="admin-field-grid">
+                                            <div>
+                                                <label class="form-label">{{ t.downloads.order }}</label>
+                                                <input class="form-control" type="number" min="1" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][order]" value="{{ item.order }}">
+                                            </div>
+                                            <div class="admin-checkbox-stack">
+                                                <label class="form-check"><input class="form-check-input" type="checkbox" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][enabled]" value="1"{% if item.enabled %} checked{% endif %}><span class="form-check-label">{{ t.downloads.enabled }}</span></label>
+                                                <label class="form-check"><input class="form-check-input" type="checkbox" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][remove]" value="1"><span class="form-check-label">{{ t.downloads.removeItem }}</span></label>
+                                            </div>
+                                        </div>
+
+                                        <h4 class="admin-section-label">{{ t.downloads.name }}</h4>
+                                        <div class="admin-field-grid">
+                                            {% for language in ps.data.languages %}
+                                                <div>
+                                                    <label class="form-label">{{ language.name }}{% if language.code == ps.data.defaultLanguage %} · {{ t.downloads.defaultLanguage }}{% endif %}</label>
+                                                    <input class="form-control" type="text" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][name][{{ language.code }}]" value="{{ item.name[language.code] }}" maxlength="120">
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <h4 class="admin-section-label">{{ t.downloads.description }}</h4>
+                                        <div class="admin-field-grid">
+                                            {% for language in ps.data.languages %}
+                                                <div>
+                                                    <label class="form-label">{{ language.name }}</label>
+                                                    <textarea class="form-control" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][description][{{ language.code }}]" rows="3" maxlength="1000">{{ item.description[language.code] }}</textarea>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <div class="admin-field-grid">
+                                            <div><label class="form-label">{{ t.downloads.version }}</label><input class="form-control" type="text" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][version]" value="{{ item.version }}" maxlength="64"></div>
+                                            <div><label class="form-label">{{ t.downloads.size }}</label><input class="form-control" type="text" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][size]" value="{{ item.size }}" maxlength="64"></div>
+                                            <div><label class="form-label">{{ t.downloads.updatedAt }}</label><input class="form-control" type="date" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][updatedAt]" value="{{ item.updatedAt }}"></div>
+                                        </div>
+                                        <div><label class="form-label">{{ t.downloads.sha256 }}</label><input class="form-control font-monospace" type="text" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][sha256]" value="{{ item.sha256 }}" maxlength="64"></div>
+
+                                        <h4 class="admin-section-label">{{ t.downloads.links }}</h4>
+                                        <div class="admin-download-links">
+                                            {% for link in item.links %}
+                                                <div class="admin-download-link-row">
+                                                    <input class="form-control" type="text" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][links][{{ loop.index0 }}][name]" value="{{ link.name }}" maxlength="80" placeholder="{{ t.downloads.mirrorName }}">
+                                                    <input class="form-control" type="url" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][links][{{ loop.index0 }}][url]" value="{{ link.url }}" maxlength="2048" placeholder="https://...">
+                                                </div>
+                                            {% endfor %}
+                                            {% set newLinkIndex = item.links|length %}
+                                            <div class="admin-download-link-row admin-download-link-row--new">
+                                                <input class="form-control" type="text" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][links][{{ newLinkIndex }}][name]" maxlength="80" placeholder="{{ t.downloads.newMirror }}">
+                                                <input class="form-control" type="url" name="groups[{{ groupIndex }}][items][{{ itemIndex }}][links][{{ newLinkIndex }}][url]" maxlength="2048" placeholder="https://...">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </details>
+                            {% endfor %}
+
+                            {% set newItemIndex = group.items|length %}
+                            <details class="admin-download-item admin-download-item--new">
+                                <summary>{{ t.downloads.newItem }}</summary>
+                                <div class="admin-download-item__body admin-form-stack">
+                                    <input type="hidden" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][id]" value="">
+                                    <div class="admin-field-grid">
+                                        <div><label class="form-label">{{ t.downloads.order }}</label><input class="form-control" type="number" min="1" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][order]" value="{{ (newItemIndex + 1) * 10 }}"></div>
+                                        <div><label class="form-check"><input class="form-check-input" type="checkbox" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][enabled]" value="1" checked><span class="form-check-label">{{ t.downloads.enabled }}</span></label></div>
+                                    </div>
+                                    <div class="admin-field-grid">
+                                        {% for language in ps.data.languages %}
+                                            <div><label class="form-label">{{ t.downloads.name }} — {{ language.name }}</label><input class="form-control" type="text" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][name][{{ language.code }}]" maxlength="120"></div>
+                                            <div><label class="form-label">{{ t.downloads.description }} — {{ language.name }}</label><textarea class="form-control" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][description][{{ language.code }}]" rows="3" maxlength="1000"></textarea></div>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="admin-field-grid">
+                                        <div><label class="form-label">{{ t.downloads.version }}</label><input class="form-control" type="text" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][version]" maxlength="64"></div>
+                                        <div><label class="form-label">{{ t.downloads.size }}</label><input class="form-control" type="text" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][size]" maxlength="64"></div>
+                                        <div><label class="form-label">{{ t.downloads.updatedAt }}</label><input class="form-control" type="date" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][updatedAt]"></div>
+                                    </div>
+                                    <div><label class="form-label">{{ t.downloads.sha256 }}</label><input class="form-control font-monospace" type="text" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][sha256]" maxlength="64"></div>
+                                    <div class="admin-download-link-row admin-download-link-row--new">
+                                        <input class="form-control" type="text" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][links][0][name]" maxlength="80" placeholder="{{ t.downloads.newMirror }}">
+                                        <input class="form-control" type="url" name="groups[{{ groupIndex }}][items][{{ newItemIndex }}][links][0][url]" maxlength="2048" placeholder="https://...">
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </details>
+            {% endfor %}
+
+            {% set newGroupIndex = ps.data.groups|length %}
+            <details class="admin-download-group admin-download-group--new">
+                <summary>{{ t.downloads.newGroup }}</summary>
+                <div class="admin-download-group__body admin-form-stack">
+                    <input type="hidden" name="groups[{{ newGroupIndex }}][id]" value="">
+                    <div class="admin-field-grid">
+                        <div><label class="form-label">{{ t.downloads.order }}</label><input class="form-control" type="number" min="1" name="groups[{{ newGroupIndex }}][order]" value="{{ (newGroupIndex + 1) * 10 }}"></div>
+                        <div><label class="form-check"><input class="form-check-input" type="checkbox" name="groups[{{ newGroupIndex }}][enabled]" value="1" checked><span class="form-check-label">{{ t.downloads.enabled }}</span></label></div>
+                    </div>
+                    <div class="admin-field-grid">
+                        {% for language in ps.data.languages %}
+                            <div><label class="form-label">{{ t.downloads.title }} — {{ language.name }}</label><input class="form-control" type="text" name="groups[{{ newGroupIndex }}][title][{{ language.code }}]" maxlength="120"></div>
+                        {% endfor %}
+                    </div>
+                    <p class="admin-muted mb-0">{{ t.downloads.newGroupHelp }}</p>
+                    <details class="admin-download-item admin-download-item--new">
+                        <summary>{{ t.downloads.newItem }}</summary>
+                        <div class="admin-download-item__body admin-form-stack">
+                            <input type="hidden" name="groups[{{ newGroupIndex }}][items][0][id]" value="">
+                            <div class="admin-field-grid">
+                                <div><label class="form-label">{{ t.downloads.order }}</label><input class="form-control" type="number" min="1" name="groups[{{ newGroupIndex }}][items][0][order]" value="10"></div>
+                                <div><label class="form-check"><input class="form-check-input" type="checkbox" name="groups[{{ newGroupIndex }}][items][0][enabled]" value="1" checked><span class="form-check-label">{{ t.downloads.enabled }}</span></label></div>
+                            </div>
+                            <div class="admin-field-grid">
+                                {% for language in ps.data.languages %}
+                                    <div><label class="form-label">{{ t.downloads.name }} — {{ language.name }}</label><input class="form-control" type="text" name="groups[{{ newGroupIndex }}][items][0][name][{{ language.code }}]" maxlength="120"></div>
+                                    <div><label class="form-label">{{ t.downloads.description }} — {{ language.name }}</label><textarea class="form-control" name="groups[{{ newGroupIndex }}][items][0][description][{{ language.code }}]" rows="3" maxlength="1000"></textarea></div>
+                                {% endfor %}
+                            </div>
+                            <div class="admin-field-grid">
+                                <div><label class="form-label">{{ t.downloads.version }}</label><input class="form-control" type="text" name="groups[{{ newGroupIndex }}][items][0][version]" maxlength="64"></div>
+                                <div><label class="form-label">{{ t.downloads.size }}</label><input class="form-control" type="text" name="groups[{{ newGroupIndex }}][items][0][size]" maxlength="64"></div>
+                                <div><label class="form-label">{{ t.downloads.updatedAt }}</label><input class="form-control" type="date" name="groups[{{ newGroupIndex }}][items][0][updatedAt]"></div>
+                            </div>
+                            <div><label class="form-label">{{ t.downloads.sha256 }}</label><input class="form-control font-monospace" type="text" name="groups[{{ newGroupIndex }}][items][0][sha256]" maxlength="64"></div>
+                            <div class="admin-download-link-row admin-download-link-row--new">
+                                <input class="form-control" type="text" name="groups[{{ newGroupIndex }}][items][0][links][0][name]" maxlength="80" placeholder="{{ t.downloads.newMirror }}">
+                                <input class="form-control" type="url" name="groups[{{ newGroupIndex }}][items][0][links][0][url]" maxlength="2048" placeholder="https://...">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </details>
+        </div>
+
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+</section>
+{% endif %}
+
+{% if id == 'signin' %}
+<section class="admin-card admin-form-card"><p class="admin-muted">{{ t.signin.notice }}</p><form method="post" class="admin-form-stack"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><div class="admin-field-grid"><div><label class="form-label">{{ t.signin.login }} — {{ t.common.min }}</label><input class="form-control" type="number" min="1" name="loginMin" value="{{ ps.data.validation.loginName.minLength }}" required></div><div><label class="form-label">{{ t.signin.login }} — {{ t.common.max }}</label><input class="form-control" type="number" min="1" name="loginMax" value="{{ ps.data.validation.loginName.maxLength }}" required></div><div><label class="form-label">{{ t.signin.password }} — {{ t.common.min }}</label><input class="form-control" type="number" min="1" name="passwordMin" value="{{ ps.data.validation.password.minLength }}" required></div><div><label class="form-label">{{ t.signin.password }} — {{ t.common.max }}</label><input class="form-control" type="number" min="1" name="passwordMax" value="{{ ps.data.validation.password.maxLength }}" required></div><div><label class="form-label">{{ t.signin.accountLimit }}</label><input class="form-control" type="number" min="1" name="accountLimit" value="{{ ps.data.rateLimit.accountLimit }}" required></div><div><label class="form-label">{{ t.signin.ipLimit }}</label><input class="form-control" type="number" min="1" name="ipLimit" value="{{ ps.data.rateLimit.ipLimit }}" required></div><div><label class="form-label">{{ t.common.window }}</label><input class="form-control" type="number" min="1" name="window" value="{{ ps.data.rateLimit.window }}" required></div></div><div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div></form></section>
+{% endif %}
+
+{% if id == 'signup' %}
+<section class="admin-card admin-form-card"><form method="post" class="admin-form-stack"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><div class="admin-field-grid">{% for field, label in {'login':t.signup.login,'password':t.signup.password,'email':t.signup.email} %}<div><label class="form-label">{{ label }} — {{ t.common.min }}</label><input class="form-control" type="number" min="1" name="{{ field }}Min" value="{{ attribute(ps.data.validation, field == 'login' ? 'loginName' : field).minLength }}" required></div><div><label class="form-label">{{ label }} — {{ t.common.max }}</label><input class="form-control" type="number" min="1" name="{{ field }}Max" value="{{ attribute(ps.data.validation, field == 'login' ? 'loginName' : field).maxLength }}" required></div>{% endfor %}<div><label class="form-label">{{ t.common.limit }}</label><input class="form-control" type="number" min="1" name="limit" value="{{ ps.data.rateLimit.limit }}" required></div><div><label class="form-label">{{ t.common.window }}</label><input class="form-control" type="number" min="1" name="window" value="{{ ps.data.rateLimit.window }}" required></div></div><div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div></form></section>
+{% endif %}
+
+{% if id == 'change-password' %}
+<section class="admin-card admin-form-card"><form method="post" class="admin-form-stack"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><div class="admin-field-grid"><div><label class="form-label">{{ t.changePassword.password }} — {{ t.common.min }}</label><input class="form-control" type="number" min="1" name="passwordMin" value="{{ ps.data.validation.password.minLength }}" required></div><div><label class="form-label">{{ t.changePassword.password }} — {{ t.common.max }}</label><input class="form-control" type="number" min="1" name="passwordMax" value="{{ ps.data.validation.password.maxLength }}" required></div><div><label class="form-label">{{ t.common.limit }}</label><input class="form-control" type="number" min="1" name="limit" value="{{ ps.data.rateLimit.limit }}" required></div><div><label class="form-label">{{ t.common.window }}</label><input class="form-control" type="number" min="1" name="window" value="{{ ps.data.rateLimit.window }}" required></div></div><div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div></form></section>
+{% endif %}
+
+{% if id == 'reset' %}
+<section class="admin-card admin-section-card">
+    <h2 class="admin-card-title">{{ t.reset.ranges }}</h2>
+    <p class="admin-muted">{{ t.reset.help }}</p>
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="admin-reset-ranges">
+            {% for requirement in ps.data.requirements %}
+                {% set rangeIndex = loop.index0 %}
+                <details class="admin-reset-range"{% if loop.first %} open{% endif %}>
+                    <summary>
+                        <span>{{ t.reset.rangeTitle|replace({'{min}': requirement.resetmin, '{max}': requirement.resetmax}) }}</span>
+                        <span class="admin-muted">{{ t.reset.rangeMeta|replace({'{level}': requirement.level, '{zen}': requirement.zen}) }}</span>
+                    </summary>
+                    <div class="admin-reset-range__body admin-form-stack">
+                        <div class="admin-field-grid">
+                            <div><label class="form-label">{{ t.reset.level }}</label><input class="form-control" type="number" min="1" name="requirements[{{ rangeIndex }}][level]" value="{{ requirement.level }}" required></div>
+                            <div><label class="form-label">{{ t.reset.resetMin }}</label><input class="form-control" type="number" min="0" name="requirements[{{ rangeIndex }}][resetmin]" value="{{ requirement.resetmin }}" required></div>
+                            <div><label class="form-label">{{ t.reset.resetMax }}</label><input class="form-control" type="number" min="0" name="requirements[{{ rangeIndex }}][resetmax]" value="{{ requirement.resetmax }}" required></div>
+                            <div><label class="form-label">{{ t.reset.zen }}</label><input class="form-control" type="number" min="0" name="requirements[{{ rangeIndex }}][zen]" value="{{ requirement.zen }}" required></div>
+                        </div>
+                        <div class="admin-checkbox-grid">
+                            <label class="form-check"><input class="form-check-input" type="checkbox" name="requirements[{{ rangeIndex }}][resetstats]" value="1"{% if requirement.resetstats %} checked{% endif %}><span class="form-check-label">{{ t.reset.resetStats }}</span></label>
+                            <label class="form-check"><input class="form-check-input" type="checkbox" name="requirements[{{ rangeIndex }}][addpoints]" value="1"{% if requirement.addpoints %} checked{% endif %}><span class="form-check-label">{{ t.reset.addPoints }}</span></label>
+                        </div>
+                        <h3 class="admin-section-label">{{ t.reset.classPoints }}</h3>
+                        <div class="admin-field-grid">
+                            {% for classId, className in ps.data.classLabels %}
+                                <div><label class="form-label" title="{{ classId }}">{{ className }}</label><input class="form-control" type="number" min="0" name="requirements[{{ rangeIndex }}][points][{{ classId }}]" value="{{ requirement.pointsforclass[classId].point }}" required></div>
+                            {% endfor %}
+                        </div>
+                        <label class="form-check admin-reset-remove"><input class="form-check-input" type="checkbox" name="requirements[{{ rangeIndex }}][remove]" value="1"><span class="form-check-label">{{ t.reset.removeRange }}</span></label>
+                    </div>
+                </details>
+            {% endfor %}
+
+            {% set newIndex = ps.data.requirements|length %}
+            <details class="admin-reset-range admin-reset-range--new">
+                <summary>
+                    <span>{{ t.reset.newRange }}</span>
+                    <span class="admin-muted">{{ t.reset.newRangeHelp }}</span>
+                </summary>
+                <div class="admin-reset-range__body admin-form-stack">
+                    <div class="admin-field-grid">
+                        <div><label class="form-label">{{ t.reset.level }}</label><input class="form-control" type="number" min="1" name="requirements[{{ newIndex }}][level]"></div>
+                        <div><label class="form-label">{{ t.reset.resetMin }}</label><input class="form-control" type="number" min="0" name="requirements[{{ newIndex }}][resetmin]"></div>
+                        <div><label class="form-label">{{ t.reset.resetMax }}</label><input class="form-control" type="number" min="0" name="requirements[{{ newIndex }}][resetmax]"></div>
+                        <div><label class="form-label">{{ t.reset.zen }}</label><input class="form-control" type="number" min="0" name="requirements[{{ newIndex }}][zen]"></div>
+                    </div>
+                    <div class="admin-checkbox-grid">
+                        <label class="form-check"><input class="form-check-input" type="checkbox" name="requirements[{{ newIndex }}][resetstats]" value="1"><span class="form-check-label">{{ t.reset.resetStats }}</span></label>
+                        <label class="form-check"><input class="form-check-input" type="checkbox" name="requirements[{{ newIndex }}][addpoints]" value="1"><span class="form-check-label">{{ t.reset.addPoints }}</span></label>
+                    </div>
+                    <h3 class="admin-section-label">{{ t.reset.classPoints }}</h3>
+                    <div class="admin-field-grid">
+                        {% for classId, className in ps.data.classLabels %}
+                            <div><label class="form-label" title="{{ classId }}">{{ className }}</label><input class="form-control" type="number" min="0" name="requirements[{{ newIndex }}][points][{{ classId }}]" value="0"></div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+        </div>
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+</section>
+{% endif %}
+
+{% if id == 'addstats' %}
+<section class="admin-card admin-form-card"><p class="admin-muted">{{ t.addstats.help }}</p><form method="post" class="admin-form-stack"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><div class="admin-field-grid">{% for stat in ['strength','agility','vitality','energy','leadership'] %}<div><label class="form-label">{{ attribute(t.addstats, stat) }}</label><input class="form-control" type="number" min="0" name="{{ stat }}" value="{{ attribute(ps.data.max, stat) }}" required></div>{% endfor %}</div><div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div></form></section>
+{% endif %}
+
+{% if id == 'teleport' %}
+<section class="admin-card admin-form-card">
+    <p class="admin-muted">{{ t.teleport.help }}</p>
+    {% if not ps.data.catalogAvailable %}
+        <div class="alert alert-warning" role="alert">{{ t.teleport.catalogUnavailable }}</div>
+    {% endif %}
+    <form method="post" class="admin-form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="admin-teleport-options">
+            {% for option in ps.data.options %}
+                <label class="admin-teleport-option{% if not option.known %} admin-teleport-option--unknown{% endif %}">
+                    <input class="form-check-input" type="checkbox" name="warps[]" value="{{ option.id }}"{% if option.selected %} checked{% endif %}>
+                    <span class="admin-teleport-option__content">
+                        <strong>{% if option.maps %}{{ option.maps|join(' / ') }}{% else %}{{ t.teleport.unknown|replace({'{index}': option.id}) }}{% endif %}</strong>
+                        <span class="admin-muted">{{ t.teleport.index|replace({'{index}': option.id}) }}{% if option.ambiguous %} · {{ t.teleport.dependsOnConfig }}{% endif %}</span>
+                    </span>
+                </label>
+            {% else %}
+                <p class="admin-muted mb-0">{{ t.teleport.noOptions }}</p>
+            {% endfor %}
+        </div>
+        <div><button class="btn btn-dark" type="submit">{{ t.common.save }}</button></div>
+    </form>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,41 +1,36 @@
 <?php
-/**
- * MyOpenMuWeb
- * @see https://github.com/bogdasari4/MyOpenMuWeb
- */
+
+declare(strict_types=1);
 
 namespace App\Pages\Account;
 
+use App\Alert;
 use App\Core\Adapter\PageAdapter;
 
-/**
- * The class controls the distribution of the stat.
- * 
- * @author Bogdan Reva <tip-bodya@yandex.com>
- */
 final class AddStats extends PageAdapter
 {
-    /**
-     * The public function `getInfo()` provides data for rendering pages.
-     * @return array
-     * We return an array of data.
-     */
     public function getInfo(): array
     {
-        return $this->setInfo();
-    }
+        $user = $this->requireUser();
+        $character = $this->requireSelectedCharacter();
+        $config = $this->app->config->get('account')['addstats'];
 
-    /**
-     * The private function `setInfo()` collects information into a data array.
-     * @return array
-     * We return an array of data.
-     */
-    private function setInfo(): array
-    {
-        $data = $this->readyQueries()->accountInfo()->addStats($this->config['addstats'], $_POST['addstats'] ?? null);
-        $data['config'] = $this->config['addstats'];
+        $input = null;
+        if ($this->app->request->isMethod('POST')) {
+            $input = $this->app->request->postArray('addstats');
+            if ($input === null) {
+                throw new Alert(0x2f2, 'warning', '/account/addstats');
+            }
+        }
+
+        $data = $this->app->character->addStats(
+            (string) $user['id'],
+            (string) $character['id'],
+            $config,
+            $input
+        );
+        $data['config'] = $config;
 
         return $data;
     }
 }
-?>

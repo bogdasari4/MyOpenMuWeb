@@ -1,9 +1,0 @@
-{
-    "\\App\\Extensions\\Votes": {
-        "name": "Votes",
-        "author": "Bogdan Reva",
-        "version": "0.1",
-        "status": true,
-        "loadfile": "Init"
-    }
-}

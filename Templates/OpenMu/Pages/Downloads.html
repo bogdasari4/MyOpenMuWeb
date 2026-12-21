@@ -1,0 +1,47 @@
+{% set downloads = page.downloads %}
+<h1 class="title">{{ downloads.text.title }}</h1>
+
+{% if downloads.groups %}
+    <div class="download-groups">
+        {% for group in downloads.groups %}
+            <section class="download-group">
+                <h2 class="download-group__title">{{ group.title }}</h2>
+                <div class="download-list">
+                    {% for item in group.items %}
+                        <article class="download-card">
+                            <div class="download-card__header">
+                                <div>
+                                    <h3 class="download-card__name">{{ item.name }}</h3>
+                                    {% if item.description %}<p class="download-card__description">{{ item.description }}</p>{% endif %}
+                                </div>
+                                {% if item.version %}<span class="download-card__version">{{ downloads.text.version }} {{ item.version }}</span>{% endif %}
+                            </div>
+
+                            {% if item.size or item.updatedLabel %}
+                                <div class="download-card__meta">
+                                    {% if item.size %}<span><strong>{{ downloads.text.size }}:</strong> {{ item.size }}</span>{% endif %}
+                                    {% if item.updatedLabel %}<span><strong>{{ downloads.text.updated }}:</strong> <time datetime="{{ item.updatedAt }}">{{ item.updatedLabel }}</time></span>{% endif %}
+                                </div>
+                            {% endif %}
+
+                            <div class="download-card__links">
+                                {% for link in item.links %}
+                                    <a class="btn btn-secondary download-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><span class="download-link__action">{{ downloads.text.download }}</span><span>{{ link.name }}</span></a>
+                                {% endfor %}
+                            </div>
+
+                            {% if item.sha256 %}
+                                <div class="download-card__checksum">
+                                    <span class="download-card__checksum-label">{{ downloads.text.sha256 }}</span>
+                                    <code>{{ item.sha256 }}</code>
+                                </div>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="download-empty">{{ downloads.text.empty }}</div>
+{% endif %}

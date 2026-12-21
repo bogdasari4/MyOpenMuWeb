@@ -1,0 +1,32 @@
+{% set block = template.body.main.block.rankingInfo %}
+<div class="block-card block-card--heading">
+    <h2 class="block-title">{{ block.text.title }}</h2>
+    <a href="{{ url('/ranking') }}" class="theme-link">{{ block.text.subtitle }}</a>
+</div>
+
+<div class="block-card block-card--table">
+    <div class="table-scroll">
+        <table class="table theme-table mb-0">
+            <thead>
+                <tr>
+                    <th>{{ block.text.table.rank }}</th>
+                    <th>{{ block.text.table.name }}</th>
+                    <th class="text-center">{{ block.text.table.level }}</th>
+                    <th class="text-center">{{ block.text.table.reset }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for char in block.row %}
+                    <tr>
+                        <td>{{ char.rank }}.</td>
+                        <td title="{{ char.name }}"><a href="{{ url('/character/' ~ (char.name|url_encode)) }}" class="theme-link">{{ char.name }}</a></td>
+                        <td class="text-center">{{ char.level }} Lv.</td>
+                        <td class="text-center">{{ char.reset }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4" class="text-center theme-empty">{{ block.text.table.empty }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

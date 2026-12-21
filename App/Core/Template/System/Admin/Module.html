@@ -1,0 +1,180 @@
+{% extends '@system/Admin/Layout.html' %}
+{% set text = page.admin.module.text %}
+
+{% block title %}MyOpenMuWeb — {{ page.admin.module.name }}{% endblock %}
+{% block admin_title %}{{ page.admin.module.name }}{% endblock %}
+{% block admin_subtitle %}<p class="admin-muted mb-0">{{ page.admin.module.id }} · v{{ page.admin.module.version }}</p>{% endblock %}
+{% block admin_actions %}<span class="status-badge status-{{ page.admin.module.state }}">{{ page.admin.module.stateLabel }}</span>{% endblock %}
+
+{% block admin_content %}
+{% if page.admin.module.actionError %}
+    <div class="alert alert-danger admin-alert" role="alert">
+        {{ page.admin.module.actionError }}
+        {% if page.admin.module.actionErrorDetail %}<details class="mt-2"><summary>{{ text.technicalDetails }}</summary><code>{{ page.admin.module.actionErrorDetail }}</code></details>{% endif %}
+    </div>
+{% endif %}
+{% if page.admin.module.error %}
+    <div class="alert alert-danger admin-alert" role="alert">
+        {{ page.admin.module.error }}
+        {% if page.admin.module.errorDetail %}<details class="mt-2"><summary>{{ text.technicalDetails }}</summary><code>{{ page.admin.module.errorDetail }}</code></details>{% endif %}
+    </div>
+{% endif %}
+
+<div class="admin-grid admin-grid-2">
+    <section class="admin-card">
+        <h2 class="admin-card-title">{{ text.information }}</h2>
+        <dl class="admin-kv admin-kv-wide">
+            <div><dt>ID</dt><dd><code>{{ page.admin.module.id }}</code></dd></div>
+            <div><dt>{{ text.version }}</dt><dd>{{ page.admin.module.version }}</dd></div>
+            <div><dt>Core API</dt><dd>{{ page.admin.module.coreApi }}</dd></div>
+            <div><dt>DB prefix</dt><dd>{% if page.admin.module.databasePrefix %}<code>{{ page.admin.module.databasePrefix }}</code>{% else %}—{% endif %}</dd></div>
+            <div><dt>Entry</dt><dd><code>{{ page.admin.module.entry }}</code></dd></div>
+            <div><dt>Namespace</dt><dd><code>{{ page.admin.module.namespace }}</code></dd></div>
+            <div><dt>Autoload</dt><dd><code>{{ page.admin.module.autoloadPath }}</code></dd></div>
+        </dl>
+    </section>
+
+    <section class="admin-card">
+        <h2 class="admin-card-title">{{ text.state }}</h2>
+        {% if page.admin.module.canEnable or page.admin.module.canDisable %}
+            <form method="post">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                {% if page.admin.module.canEnable %}
+                    <button class="btn btn-dark" type="submit" name="action" value="enable">{{ text.enable }}</button>
+                {% elseif page.admin.module.canDisable %}
+                    <button class="btn btn-outline-dark" type="submit" name="action" value="disable">{{ text.disable }}</button>
+                {% endif %}
+            </form>
+        {% elseif page.admin.module.actionReason %}
+            <p class="admin-muted mb-0">{{ page.admin.module.actionReason }}</p>
+            {% if page.admin.module.actionReasonDetail %}<details class="mt-2"><summary>{{ text.technicalDetails }}</summary><code>{{ page.admin.module.actionReasonDetail }}</code></details>{% endif %}
+        {% else %}
+            <p class="admin-muted mb-0">{{ text.actionUnavailable }}</p>
+        {% endif %}
+    </section>
+
+    <section class="admin-card">
+        <h2 class="admin-card-title">{{ text.dependencies }}</h2>
+        {% if page.admin.module.dependencies %}
+            <div class="admin-dependency-list">
+                {% for dependency in page.admin.module.dependencies %}
+                    <div>
+                        <code>{{ dependency.id }}</code> <span class="admin-muted">{{ dependency.constraint }}</span>
+                        <div class="admin-small">{{ dependency.version ?: text.notInstalled }}{% if dependency.stateLabel %} · {{ dependency.stateLabel }}{% endif %}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="admin-muted mb-0">{{ text.noRequiredDependencies }}</p>
+        {% endif %}
+        {% if page.admin.module.optionalDependencies %}
+            <h3 class="admin-section-label">{{ text.optional }}</h3>
+            <div class="admin-dependency-list">
+                {% for dependency in page.admin.module.optionalDependencies %}
+                    <div>
+                        <code>{{ dependency.id }}</code> <span class="admin-muted">{{ dependency.constraint }}</span>
+                        <div class="admin-small">{{ dependency.version ?: text.notInstalled }}{% if dependency.stateLabel %} · {{ dependency.stateLabel }}{% endif %}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% if page.admin.module.dependents %}
+            <h3 class="admin-section-label">{{ text.dependents }}</h3>
+            <div class="admin-small">{{ page.admin.module.dependents|join(', ') }}</div>
+        {% endif %}
+    </section>
+
+    <section class="admin-card">
+        <h2 class="admin-card-title">{{ text.migrations }}</h2>
+        {% if page.admin.module.migrations %}
+            <div class="admin-status-list">
+                {% for id, migration in page.admin.module.migrations %}
+                    <div class="admin-status-row">
+                        <div>
+                            <code>{{ id }}</code>
+                            <div class="admin-muted admin-small">{{ migration.updatedAt }}</div>
+                            {% if migration.error %}<div class="admin-error-text">{{ migration.error }}</div>{% endif %}
+                        </div>
+                        <span class="status-badge status-{{ migration.state }}">{{ migration.stateLabel }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="admin-muted mb-0">{{ text.noMigrations }}</p>
+        {% endif %}
+    </section>
+</div>
+
+{% if page.admin.module.config is not null %}
+<section class="admin-card admin-section-card">
+    <h2 class="admin-card-title">{{ text.settings }}</h2>
+    <p class="admin-muted">{{ text.settingsHelp }}</p>
+    <pre class="admin-code-block">{{ page.admin.module.config|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+</section>
+{% endif %}
+
+<section class="admin-card admin-section-card">
+    <h2 class="admin-card-title">{{ text.maintenance }}</h2>
+    <div class="admin-maintenance-grid">
+        <div class="admin-maintenance-item">
+            <h3>{{ text.update }}</h3>
+            {% if page.admin.module.canUpdate %}
+                <form method="post" enctype="multipart/form-data" class="admin-form-stack">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="update">
+                    <div>
+                        <label class="form-label" for="module-update-package">{{ text.newPackage }}</label>
+                        <input class="form-control" id="module-update-package" type="file" name="package" accept=".zip,application/zip" required>
+                        <div class="form-text">{{ text.updatePackageHelp|replace({'{size}': page.admin.module.maxPackageMb}) }}</div>
+                    </div>
+                    <div>
+                        <label class="form-label" for="module-update-sha256">SHA-256</label>
+                        <input class="form-control font-monospace" id="module-update-sha256" type="text" name="sha256" minlength="64" maxlength="64" pattern="[A-Fa-f0-9]{64}" autocomplete="off" spellcheck="false" required>
+                    </div>
+                    <div><button class="btn btn-dark" type="submit">{{ text.verifyUpdate }}</button></div>
+                </form>
+            {% else %}
+                <p class="admin-muted mb-0">{{ text.disableBeforeUpdate }}</p>
+            {% endif %}
+        </div>
+
+        <div class="admin-maintenance-item">
+            <h3>{{ text.rollback }}</h3>
+            {% if page.admin.module.canRollback %}
+                <p class="admin-muted">{{ text.rollbackHelp }}</p>
+                <form method="post" class="admin-form-stack">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="rollback">
+                    <label class="form-check">
+                        <input class="form-check-input" type="checkbox" name="confirm" value="1" required>
+                        <span class="form-check-label">{{ text.confirmRollback }}</span>
+                    </label>
+                    <div><button class="btn btn-outline-dark" type="submit">{{ text.rollbackButton }}</button></div>
+                </form>
+            {% elseif page.admin.module.canUpdate %}
+                <p class="admin-muted mb-0">{{ text.noRollbackPoint }}</p>
+            {% else %}
+                <p class="admin-muted mb-0">{{ text.disableBeforeRollback }}</p>
+            {% endif %}
+        </div>
+
+        <div class="admin-maintenance-item admin-danger-zone">
+            <h3>{{ text.uninstall }}</h3>
+            {% if page.admin.module.canUninstall %}
+                <form method="post" class="admin-form-stack">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="uninstall">
+                    <div class="admin-radio-stack">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="dataPolicy" value="preserve-data" checked><span class="form-check-label">{{ text.preserveData }}</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="dataPolicy" value="purge-data"><span class="form-check-label">{{ text.purgeData }}</span></label>
+                    </div>
+                    <label class="form-check"><input class="form-check-input" type="checkbox" name="confirm" value="1" required><span class="form-check-label">{{ text.confirmUninstall }}</span></label>
+                    <div><button class="btn btn-danger" type="submit">{{ text.uninstallButton }}</button></div>
+                </form>
+            {% else %}
+                <p class="admin-muted mb-0">{{ page.admin.module.uninstallReason ?: text.uninstallUnavailable }}</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{
+    "main": {
+        "news": {
+            "limit": 5,
+            "sources": [
+                {
+                    "id": "9f0a1b2c3d4e5f67",
+                    "enabled": true,
+                    "type": "auto",
+                    "url": "https://munique.net/rss/"
+                }
+            ]
+        }
+    },
+    "ranking": {
+        "character": {
+            "rows": 50
+        },
+        "guild": {
+            "rows": 50
+        }
+    },
+    "downloads": {
+        "groups": []
+    }
+}

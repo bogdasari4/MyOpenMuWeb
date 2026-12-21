@@ -1,59 +1,41 @@
 <?php
-/**
- * MyOpenMuWeb
- * @see https://github.com/bogdasari4/MyOpenMuWeb
- */
+
+declare(strict_types=1);
 
 namespace App\Pages\Account;
 
 use App\Alert;
 use App\Core\Adapter\PageAdapter;
-use App\Core\Component\ConfigLoader;
+use App\Core\Component\Validations;
 
-/**
- * The class controls the movement of the selected character.
- * 
- * @author Bogdan Reva <tip-bodya@yandex.com>
- */
 final class Teleport extends PageAdapter
 {
+    use Validations;
 
-    use ConfigLoader;
-
-    /**
-     * The public function `getInfo()` provides data for rendering pages.
-     * @return array
-     * We return an array of data.
-     */
     public function getInfo(): array
     {
-        return $this->setInfo();
-    }
+        $user = $this->requireUser();
+        $character = $this->requireSelectedCharacter();
 
-    /**
-     * The private function `setInfo()` collects information into a data array.
-     * @return array
-     * We return an array of data.
-     */
-    private function setInfo(): array
-    {
-        $data = [];
+        if ($this->app->request->isMethod('POST')) {
+            $teleport = $this->app->request->postArray('teleport');
+            $teleport = $teleport === null ? null : $this->requireStringFields($teleport, ['warp']);
+            if ($teleport === null || !ctype_digit(trim($teleport['warp']))) {
+                throw new Alert(0x2f2, 'warning', '/account/teleport');
+            }
 
-        if(isset($_POST['teleport'])) {
-            $teleport = $_POST['teleport'];
-
-            if($this->readyQueries()->accountInfo()->teleport($teleport))
-                throw new Alert(0x21c, 'success', '/account/teleport');
-
-            throw new Alert(0x39d, 'info', '/account/teleport');
+            $this->app->character->teleport(
+                (string) $user['id'],
+                (string) $character['id'],
+                (int) trim($teleport['warp'])
+            );
         }
 
-        $gameMap = $this->configLoader('openmu.game_map');
-        foreach($gameMap as $id => $map) {
-            if($map['teleport']['status'])
-                $data['gamemap'][] = ['id' => $id, 'name' => $map['name']];
-        }
-
-        return $data;
+        return [
+            'destination' => $this->app->character->publicTeleportDestinations(
+                (string) $user['id'],
+                (string) $character['id']
+            ),
+        ];
     }
 }

@@ -1,0 +1,18 @@
+{% set block = template.body.main.block.serverInfo %}
+<div class="server-stack">
+    {% for server in block.row %}
+        <article class="block-card server-card">
+            <div class="server-jewel jewel-{{ server.serverid }}" aria-hidden="true"></div>
+            <div class="server-card__content">
+                <div class="server-card__head">
+                    <strong class="server-card__name">{{ server.name }}</strong>
+                    <span class="server-card__rate">x{{ server.experience }}</span>
+                </div>
+                <div class="server-card__status {{ server.status ? 'status-online' : 'status-offline' }}">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    {{ server.status ? block.text.status.online : block.text.status.offline }}
+                </div>
+            </div>
+        </article>
+    {% endfor %}
+</div>

@@ -1,0 +1,64 @@
+{% extends '@system/Layout.html' %}
+
+{% block body %}
+<div class="admin-app">
+    <aside class="admin-sidebar">
+        <div>
+            <a class="admin-brand" href="{{ url(page.admin.basePath ~ '/dashboard') }}">
+                <img class="admin-brand-logo" src="{{ asset('system', 'Images/logo.png') }}" alt="">
+                <span>MyOpenMuWeb</span>
+            </a>
+            <div class="admin-brand-subtitle">{{ page.admin.layout.brandSubtitle }}</div>
+        </div>
+
+        <nav class="admin-nav" aria-label="{{ page.admin.layout.ariaLabel }}">
+            <div class="admin-nav-section-label">{{ page.admin.layout.sections.primary }}</div>
+            {% for item in page.admin.menu.primary %}
+                {% if item.id != 'settings' %}
+                    <a class="admin-nav-link{% if item.active %} active{% endif %}" href="{{ url(item.link) }}">{{ item.name }}</a>
+                    {% if page.admin.menu.groups[item.id] is defined %}
+                        <div class="admin-nav-submenu">
+                            {% for child in page.admin.menu.groups[item.id] %}
+                                <a class="admin-nav-link admin-nav-link--sub{% if child.active %} active{% endif %}" href="{{ url(child.link) }}">{{ child.name }}</a>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if page.admin.menu.groups.extensions is defined and page.admin.menu.groups.extensions %}
+                <div class="admin-nav-section-label">{{ page.admin.layout.sections.extensions }}</div>
+                {% for extension in page.admin.menu.groups.extensions %}
+                    <a class="admin-nav-link{% if extension.active %} active{% endif %}" href="{{ url(extension.link) }}">{{ extension.name }}</a>
+                {% endfor %}
+            {% endif %}
+
+            {% if page.admin.menu.groups.settings is defined and page.admin.menu.groups.settings %}
+                <div class="admin-nav-section-label">{{ page.admin.layout.sections.settings }}</div>
+                {% for child in page.admin.menu.groups.settings %}
+                    <a class="admin-nav-link{% if child.active %} active{% endif %}" href="{{ url(child.link) }}">{{ child.name }}</a>
+                {% endfor %}
+            {% endif %}
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <a class="admin-nav-link" href="{{ url('/') }}">{{ page.admin.layout.goToSite }}</a>
+            <form method="post" action="{{ url(page.admin.basePath ~ '/logout') }}">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                <button class="admin-nav-link admin-nav-button" type="submit">{{ page.admin.layout.logout }}</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <div>
+                <h1 class="admin-title">{% block admin_title %}{% endblock %}</h1>
+                {% block admin_subtitle %}{% endblock %}
+            </div>
+            {% block admin_actions %}{% endblock %}
+        </header>
+        {% block admin_content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

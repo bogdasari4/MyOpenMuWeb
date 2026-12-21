@@ -1,69 +1,71 @@
 <?php
-/**
- * MyOpenMuWeb
- * @see https://github.com/bogdasari4/MyOpenMuWeb
- */
+
+declare(strict_types=1);
 
 namespace App\Core\Adapter;
 
-use App\Core\Database\ReadyQueries;
-use App\Core\{Session, Cache};
+use App\Core\ApplicationContext;
+use App\Core\Cache\CacheStore;
+use App\Core\Http\RedirectException;
+use App\Core\Routing\RouteMatch;
 
-/**
- * @author Bogdan Reva <tip-bodya@yandex.com>
- */
-abstract class PageAdapter extends DBAdapter implements InterfacePageAdapter
+abstract class PageAdapter
 {
-    /**
-     * Loading sessions.
-     * @var Session
-     */
-    protected Session $session;
-
-    /**
-     * Loading system cache.
-     * @var 
-     */
-    private ?Cache $cache = null;
-
-    /**
-     * We transfer controllers, configuration and declare a session.
-     * @param object $core
-     * We pass controllers through a `$core` variable.
-     * @param null|array $config
-     * We pass the configuration through the `$config` variable.
-     */
-    public function __construct(protected object $app, protected ?array $config)
-    {
-        $this->session = new Session;
+    public function __construct(
+        protected ApplicationContext $app,
+        protected ?array $config,
+        protected RouteMatch $route
+    ) {
     }
 
-    /**
-     * @return array
-     */
     abstract public function getInfo(): array;
 
-    /**
-     * readyQueries function.
-     * Prepared queries to the database.
-     * @return ReadyQueries
-     */
-    final protected function readyQueries(): ReadyQueries
+    final protected function pageConfig(): array
     {
-        return new ReadyQueries;
-    }
-
-    /**
-     * Cache function.
-     * It is only used when you declare it.
-     * @return Cache
-     */
-    final protected function cache(?array $config = null): Cache
-    {
-        if (is_null($this->cache)) {
-            $this->cache = new Cache($config ?? $this->config);
+        if ($this->config === null) {
+            throw new \LogicException('Page configuration is unavailable for this route.');
         }
 
-        return $this->cache;
+        return $this->config;
+    }
+
+    final protected function cache(?array $config = null): CacheStore
+    {
+        return $this->app->cache->create($config ?? $this->pageConfig());
+    }
+
+    final protected function requireUser(string $redirect = '/sigin'): array
+    {
+        $user = $this->app->session->user();
+        if ($user === null) {
+            $this->redirect($redirect);
+        }
+
+        return $user;
+    }
+
+    final protected function requireSelectedCharacter(string $redirect = '/account'): array
+    {
+        $character = $this->app->session->selectedCharacter();
+        if ($character === null) {
+            $this->redirect($redirect);
+        }
+
+        return $character;
+    }
+
+    final protected function text(string $path, mixed $default = null): mixed
+    {
+        return $this->app->translator->get($path, $default);
+    }
+
+    final protected function redirect(string $location = '/', int $status = 302): never
+    {
+        throw new RedirectException($location, $status);
+    }
+
+    final protected function parameter(string $name, mixed $default = null): mixed
+    {
+        return $this->route->parameter($name, $default);
     }
 }

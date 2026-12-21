@@ -1,0 +1,28 @@
+{% include 'Pages/Ranking.html' %}
+{% set ranking = page.ranking %}
+<div class="table-scroll">
+    <table class="table table-striped theme-table">
+        <thead>
+            <tr>
+                <th scope="col">{{ ranking.text.table.rank }}</th>
+                <th scope="col">{{ ranking.text.table.character }}</th>
+                <th scope="col">{{ ranking.text.table.class }}</th>
+                <th scope="col">{{ ranking.text.table.level }}</th>
+                <th scope="col">{{ ranking.text.table.reset }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for char in ranking.character %}
+                <tr class="ranking">
+                    <td class="text-center rank">{{ char.rank }}.</td>
+                    <td><a href="{{ url('/character/' ~ (char.name|url_encode)) }}" class="theme-link">{{ char.name }}</a></td>
+                    <td class="class-{{ char.class.id }}">{{ char.class.name }}</td>
+                    <td>{{ char.level }} Lv.</td>
+                    <td>{{ char.reset }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="text-center theme-empty">{{ ranking.text.table.empty }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

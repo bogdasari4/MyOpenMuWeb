@@ -1,0 +1,821 @@
+{
+    "localization": "English",
+    "html": "en",
+    "alt": "enEn",
+    "admin": {
+        "layout": {
+            "brandSubtitle": "Administration",
+            "ariaLabel": "Administration",
+            "sections": {
+                "primary": "Primary",
+                "extensions": "Extensions",
+                "settings": "Settings"
+            },
+            "goToSite": "Go to site",
+            "logout": "Log out"
+        },
+        "menu": {
+            "dashboard": "Dashboard",
+            "modules": "Modules",
+            "downloads": "Downloads",
+            "settings": "Settings",
+            "general": "General",
+            "openmu": "OpenMU",
+            "pages": "Pages",
+            "blocks": "Sidebar blocks",
+            "cache": "Cache",
+            "languages": "Languages",
+            "scheduler": "Scheduler",
+            "access": "Access",
+            "news": "News"
+        },
+        "settings": {
+            "subtitle": "MyOpenMuWeb settings.",
+            "titles": {
+                "general": "General settings",
+                "openmu": "OpenMU",
+                "blocks": "Sidebar blocks",
+                "cache": "Cache",
+                "languages": "Languages",
+                "scheduler": "Scheduler",
+                "access": "Access"
+            },
+            "common": {
+                "save": "Save",
+                "seconds": "sec.",
+                "inherit": "Use default value",
+                "defaultValue": "Default:"
+            },
+            "general": {
+                "theme": "Active theme",
+                "timezone": "Time zone",
+                "timezoneHelp": "Example: Europe/Prague."
+            },
+            "openmu": {
+                "apiUrl": "Admin API URL",
+                "newToken": "New API token",
+                "tokenHelp": "Leave blank to keep the current token.",
+                "gameHost": "Game Server host",
+                "save": "Test and save"
+            },
+            "blocks": {
+                "accountMenu": "Account menu",
+                "serverInfo": "Server information",
+                "siginForm": "Sign-in form",
+                "rankingInfo": "Mini ranking",
+                "rankingRows": "Rows in mini ranking",
+                "behavior": "Block visibility",
+                "serverCache": "Server information cache",
+                "rankingCache": "Mini ranking cache",
+                "lifetime": "Cache lifetime"
+            },
+            "cache": {
+                "lifetime": "Default cache lifetime",
+                "lifetimeHelp": "Seconds. 0 means no expiry until manual clear.",
+                "maintenance": "Maintenance",
+                "prune": "Remove expired cache",
+                "clear": "Clear all cache"
+            },
+            "languages": {
+                "default": "Default language",
+                "cookieLifetime": "Language selection cookie lifetime",
+                "cookieHelp": "Seconds. The value must be greater than zero.",
+                "installed": "Installed languages",
+                "localeMissing": "html locale not specified",
+                "defaultBadge": "default"
+            },
+            "scheduler": {
+                "cron": "Cron",
+                "cronHelp": "Add one line to the crontab of the user allowed to run PHP for this project:",
+                "lastRun": "Last run",
+                "never": "never",
+                "state": "State",
+                "healthy": "healthy",
+                "unhealthy": "no heartbeat",
+                "mode": "Execution mode",
+                "request": "On site visits",
+                "requestHelp": "Execution may be delayed when there are no visitors.",
+                "cronModeHelp": "One shared cron runs the scheduler every minute.",
+                "tasks": "Registered tasks",
+                "task": "Task",
+                "owner": "Owner",
+                "interval": "Interval",
+                "lastSuccess": "Last success",
+                "error": "Error",
+                "noTasks": "No tasks are registered yet."
+            },
+            "access": {
+                "title": "Administrative access",
+                "pathHelp": "Core generates this address. The administrative path cannot be set manually.",
+                "currentPath": "Current address",
+                "rateTitle": "Administrative sign-in protection",
+                "rateLimit": "Attempt limit",
+                "rateWindow": "Rate-limit window",
+                "rotateConfirm": "I confirm generation of a new administrative address.",
+                "rotate": "Generate new address"
+            },
+            "errors": {
+                "invalidTheme": "Select an installed theme.",
+                "invalidTimezone": "Select a valid time zone.",
+                "invalidBlockState": "Invalid sidebar block state.",
+                "invalidRows": "Row count must be a positive integer.",
+                "invalidCacheLifetime": "Cache lifetime must be an integer not less than zero.",
+                "invalidLanguage": "Invalid language.",
+                "languageNotInstalled": "Select an installed language.",
+                "invalidCookieLifetime": "Cookie lifetime must be a positive integer.",
+                "invalidSchedulerMode": "Select a valid scheduler mode.",
+                "cachePruneFailed": "Failed to remove all expired cache.",
+                "cacheClearFailed": "Failed to clear all cache.",
+                "invalidAction": "Invalid action.",
+                "confirmAdminPathRotation": "Confirm generation of a new administrative address.",
+                "invalidExternalUrl": "Enter a valid external HTTP/HTTPS URL.",
+                "invalidDownloadName": "The file name in the default language is required and must not exceed 120 characters.",
+                "invalidDownloadSize": "The file size text must not exceed 64 characters.",
+                "invalidRateLimit": "Attempt limit must be a positive integer.",
+                "invalidRateWindow": "Rate-limit window must be a positive integer.",
+                "invalidLengthRange": "Length range is invalid.",
+                "resetClassesMissing": "Reset has no configured character classes.",
+                "tooManyResetRanges": "Too many Reset ranges.",
+                "invalidResetPoints": "Reset points must be an integer not less than zero.",
+                "invalidResetLevel": "Reset level must be a positive integer.",
+                "invalidResetRange": "Reset ranges are invalid or overlap.",
+                "invalidResetZen": "Reset cost must be an integer not less than zero.",
+                "resetRangeRequired": "At least one Reset range must remain.",
+                "invalidStatMaximum": "Stat maximum must be an integer not less than zero.",
+                "invalidWarpIndexes": "WarpInfo indexes must be non-negative integers.",
+                "warpIndexRequired": "Enter at least one WarpInfo index.",
+                "invalidCacheTarget": "Invalid cache target.",
+                "tooManyDownloadGroups": "Too many download groups.",
+                "tooManyDownloadItems": "Too many download files.",
+                "tooManyDownloadLinks": "Too many download mirrors.",
+                "invalidDownloadGroup": "Invalid download group data.",
+                "invalidDownloadItem": "Invalid download file data.",
+                "invalidDownloadTitle": "The group title in the default language is required and must not exceed 120 characters.",
+                "invalidDownloadDescription": "A download description must not exceed 1000 characters.",
+                "invalidDownloadVersion": "The version text must not exceed 64 characters.",
+                "invalidDownloadDate": "The update date is invalid.",
+                "invalidDownloadChecksum": "SHA-256 must be empty or contain exactly 64 hexadecimal characters.",
+                "invalidDownloadMirror": "A download mirror must contain a name and a valid URL within the allowed lengths.",
+                "downloadMirrorRequired": "An enabled download file must have at least one mirror.",
+                "invalidDownloadId": "The download entry identifier is invalid.",
+                "duplicateDownloadId": "Download group and file identifiers must be unique.",
+                "invalidDownloadOrder": "Download order must be a positive integer.",
+                "invalidNewsLimit": "News item count must be an integer from 1 to 20.",
+                "tooManyNewsSources": "No more than 5 news sources can be configured.",
+                "invalidNewsSource": "Invalid news source data.",
+                "invalidNewsSourceType": "Select a supported news source type.",
+                "newsSourceUrlRequired": "Enter a URL for an enabled news source.",
+                "invalidNewsSourceUrl": "Enter a valid public HTTP/HTTPS news source URL.",
+                "invalidNewsSourceId": "Invalid news source identifier.",
+                "duplicateNewsSourceId": "News source identifiers must be unique."
+            }
+        },
+        "pageSettings": {
+            "title": "Pages",
+            "subtitle": "Settings for site pages and built-in functions.",
+            "tabs": {
+                "main": "Home",
+                "ranking-character": "Character ranking",
+                "ranking-guild": "Guild ranking",
+                "downloads": "Downloads",
+                "about": "About server",
+                "character": "Character",
+                "guild": "Guild",
+                "signin": "Sign in",
+                "signup": "Sign up",
+                "change-password": "Change password",
+                "reset": "Reset",
+                "addstats": "Add Stats",
+                "teleport": "Teleport"
+            },
+            "common": {
+                "save": "Save",
+                "content": "Page settings",
+                "cache": "Caching",
+                "rows": "Rows",
+                "inherit": "Use global value",
+                "lifetime": "Cache lifetime",
+                "defaultValue": "Global value:",
+                "min": "Min",
+                "max": "Max",
+                "window": "Window, sec.",
+                "limit": "Attempt limit",
+                "remove": "Remove",
+                "addRowHelp": "Use the final empty row to add a new entry.",
+                "seconds": "sec."
+            },
+            "main": {
+                "news": "News",
+                "help": "Add up to 5 external sources. RSS 2.0, Atom and JSON Feed are supported; Auto detects the format from the response content.",
+                "limit": "News items",
+                "source": "Source",
+                "newSource": "New source",
+                "enabled": "Enabled",
+                "type": "Type",
+                "url": "Source URL",
+                "types": {
+                    "auto": "Auto",
+                    "rss": "RSS 2.0",
+                    "atom": "Atom",
+                    "json-feed": "JSON Feed"
+                }
+            },
+            "downloads": {
+                "groups": "Download groups",
+                "help": "Organize downloads into groups. Titles, file names, and descriptions can be translated for every installed language.",
+                "group": "Group",
+                "newGroup": "New group",
+                "newGroupHelp": "Create a group and, if needed, its first file in the same save.",
+                "enabled": "Enabled",
+                "order": "Order",
+                "title": "Group title",
+                "defaultLanguage": "default language",
+                "item": "File",
+                "newItem": "New file",
+                "name": "File name",
+                "description": "Description",
+                "version": "Version",
+                "size": "Size",
+                "updatedAt": "Updated",
+                "sha256": "SHA-256",
+                "links": "Download mirrors",
+                "mirrorName": "Mirror name",
+                "newMirror": "New mirror",
+                "removeGroup": "Remove group",
+                "removeItem": "Remove file"
+            },
+            "signin": {
+                "notice": "These limits also apply to the sidebar sign-in form.",
+                "login": "Login",
+                "password": "Password",
+                "accountLimit": "Per-account limit",
+                "ipLimit": "Per-IP limit"
+            },
+            "signup": {
+                "login": "Login",
+                "password": "Password",
+                "email": "Email"
+            },
+            "changePassword": {
+                "password": "New password"
+            },
+            "reset": {
+                "ranges": "Reset ranges",
+                "help": "Ranges are applied by the character current Reset count. Expand a range to edit it or mark it for removal.",
+                "rangeTitle": "Reset {min}–{max}",
+                "rangeMeta": "Level {level} · {zen} Zen",
+                "level": "Level",
+                "resetMin": "Reset from",
+                "resetMax": "Reset to",
+                "zen": "Zen × (Reset + 1)",
+                "resetStats": "Reset stats",
+                "addPoints": "Grant points",
+                "classPoints": "Points per Reset by class",
+                "removeRange": "Remove this range on save",
+                "newRange": "Add range",
+                "newRangeHelp": "Fill in the fields and save the settings."
+            },
+            "addstats": {
+                "strength": "Strength",
+                "agility": "Agility",
+                "vitality": "Vitality",
+                "energy": "Energy",
+                "leadership": "Leadership",
+                "help": "Maximum allowed final stat value."
+            },
+            "teleport": {
+                "help": "Select the available teleport destinations. Names are loaded directly from OpenMU; only authoritative WarpInfo indexes are stored in account.json.",
+                "catalogUnavailable": "The OpenMU teleport catalog could not be loaded. Saved indexes are shown without names and will not be lost.",
+                "index": "WarpInfo index: {index}",
+                "dependsOnConfig": "destination depends on server configuration",
+                "unknown": "WarpInfo {index}",
+                "noOptions": "No teleport destinations were found in OpenMU."
+            }
+        },
+        "accessLogin": {
+            "title": "administrator",
+            "heading": "Administrator sign in",
+            "description": "Enter the token created by the installer.",
+            "token": "Administrator token",
+            "submit": "Sign in",
+            "invalidToken": "Invalid administrator token.",
+            "tooManyAttempts": "Too many sign-in attempts."
+        },
+        "dashboard": {
+            "title": "Dashboard",
+            "subtitle": "MyOpenMuWeb and integration status.",
+            "system": "System",
+            "theme": "Theme",
+            "integrations": "Integrations",
+            "connected": "Connected",
+            "available": "Available",
+            "error": "Error",
+            "gameServers": "Game servers",
+            "serverId": "Server ID",
+            "noServers": "No data is available for game servers.",
+            "modules": "Modules",
+            "open": "Open",
+            "installed": "Installed",
+            "enabled": "Enabled",
+            "disabled": "Disabled",
+            "problems": "Problems",
+            "databaseCheckFailed": "PostgreSQL check failed.",
+            "apiCheckFailed": "OpenMU API check failed.",
+            "serverLoadFailed": "Unable to load game server status."
+        },
+        "modules": {
+            "title": "Modules",
+            "subtitle": "Installed MyOpenMuWeb modules.",
+            "install": "Install module",
+            "module": "Module",
+            "version": "Version",
+            "state": "State",
+            "emptyTitle": "No modules installed",
+            "emptyText": "Installed modules will appear here.",
+            "registryError": "The module registry reports an error."
+        },
+        "moduleInstall": {
+            "title": "Install module",
+            "subtitle": "Safe ZIP package installation through the existing module engine.",
+            "back": "Back to modules",
+            "package": "ZIP package",
+            "maxSize": "Maximum package size accepted by the engine: {size} MB.",
+            "shaHelp": "The hash must come from a trusted source. The file is not installed if SHA-256 does not match.",
+            "submit": "Verify and install",
+            "failed": "Unable to install the module.",
+            "technicalDetails": "Technical details"
+        },
+        "module": {
+            "information": "Information",
+            "version": "Version",
+            "state": "State",
+            "enable": "Enable",
+            "disable": "Disable",
+            "actionUnavailable": "No action is available for the current state.",
+            "dependencyActionBlocked": "The action is blocked by module dependencies.",
+            "dependencies": "Dependencies",
+            "notInstalled": "not installed",
+            "noRequiredDependencies": "There are no required dependencies.",
+            "optional": "Optional",
+            "dependents": "Modules depending on this module",
+            "migrations": "Migrations",
+            "noMigrations": "No migrations have been recorded.",
+            "settings": "Module settings",
+            "settingsHelp": "Current registered configuration. Editing will be connected through a separate safe contract.",
+            "maintenance": "Maintenance",
+            "update": "Update",
+            "newPackage": "New ZIP package",
+            "updatePackageHelp": "Up to {size} MB. The version must be newer than the installed one.",
+            "verifyUpdate": "Verify and update",
+            "disableBeforeUpdate": "Disable the module before updating it.",
+            "rollback": "Rollback",
+            "rollbackHelp": "Restore the last saved version. The engine will verify migration and dependency safety.",
+            "confirmRollback": "I confirm the module rollback.",
+            "rollbackButton": "Rollback",
+            "noRollbackPoint": "No rollback point is available.",
+            "disableBeforeRollback": "Disable the module before rolling it back.",
+            "uninstall": "Uninstall",
+            "preserveData": "Uninstall the module and preserve its data.",
+            "purgeData": "Uninstall the module and permanently delete its data.",
+            "confirmUninstall": "I confirm module removal.",
+            "uninstallButton": "Uninstall module",
+            "uninstallUnavailable": "Uninstallation is currently unavailable.",
+            "disableBeforeUninstall": "Disable the module before uninstalling it.",
+            "requiredBy": "The module is required by installed modules: {modules}.",
+            "operationFailed": "The module operation failed.",
+            "registryError": "The module registry reports an error.",
+            "technicalDetails": "Technical details",
+            "errors": {
+                "notFound": "Module not found.",
+                "unknownAction": "Unknown module action.",
+                "confirmDangerous": "Confirm the dangerous action.",
+                "selectPackage": "Select a module ZIP package.",
+                "temporaryUnavailable": "The temporary uploaded module file is unavailable.",
+                "invalidUploadSource": "Invalid uploaded module file source.",
+                "uploadTooLarge": "The module ZIP package exceeds the upload size limit.",
+                "uploadPartial": "The module ZIP package was uploaded only partially.",
+                "uploadNoTemp": "The server has no temporary upload directory.",
+                "uploadWriteFailed": "The server could not write the uploaded ZIP package.",
+                "uploadExtension": "A PHP extension stopped the ZIP package upload.",
+                "uploadFailed": "Unable to upload the module ZIP package.",
+                "installedIdInvalid": "The installed module does not contain a valid identifier."
+            }
+        },
+        "moduleStates": {
+            "installed": "Installed",
+            "enabled": "Enabled",
+            "disabled": "Disabled",
+            "incompatible": "Incompatible",
+            "broken": "Broken"
+        },
+        "migrationStates": {
+            "running": "Running",
+            "applied": "Applied",
+            "failed": "Failed"
+        }
+    },
+    "body": {
+        "template": {
+            "header": {
+                "nav": {
+                    "main": "Home",
+                    "account": "Account",
+                    "ranking": "Ranking",
+                    "downloads": "Downloads",
+                    "about": "About"
+                },
+                "sigin": "LogIn",
+                "signup": "Registration"
+            },
+            "main": {},
+            "footer": {
+                "langugage": {
+                    "lang": "Lang"
+                }
+            }
+        },
+        "block": {
+            "accountMenu": {
+                "title": "Personal Area",
+                "charNotSelect": "No characters",
+                "nav": {
+                    "user": {
+                        "information": "Information",
+                        "changepass": "Change password"
+                    },
+                    "character": {
+                        "reset": "Reset",
+                        "addstats": "Add stats",
+                        "teleport": "Teleport"
+                    }
+                },
+                "logout": "Exit"
+            },
+            "serverInfo": {
+                "status": {
+                    "online": "Online",
+                    "offline": "Offline"
+                }
+            },
+            "siginForm": {
+                "title": "Authorization",
+                "subtitle": "Registration",
+                "form": {
+                    "username": "Username",
+                    "password": "Password",
+                    "submit": "LogIn",
+                    "register": "Registration"
+                }
+            },
+            "rankingInfo": {
+                "title": "Ranking",
+                "subtitle": "More",
+                "table": {
+                    "empty": "Ranking is empty",
+                    "rank": "#",
+                    "name": "Name",
+                    "level": "Level",
+                    "reset": "Reset"
+                },
+                "lifetime": "Updated in %s"
+            }
+        },
+        "page": {
+            "main": {
+                "title": "News",
+                "authorPrefix": "Added by",
+                "empty": "News is currently unavailable."
+            },
+            "ranking": {
+                "character": {
+                    "title": "Ranking",
+                    "subtitle": "Characters",
+                    "table": {
+                        "rank": "#",
+                        "character": "Character",
+                        "class": "Class",
+                        "level": "Level",
+                        "reset": "Reset",
+                        "empty": "Ranking is empty"
+                    },
+                    "lifetime": "Updated in %s"
+                },
+                "guild": {
+                    "title": "Ranking",
+                    "subtitle": "Guilds",
+                    "table": {
+                        "rank": "#",
+                        "name": "Name",
+                        "score": "Score",
+                        "members": "Members",
+                        "empty": "Ranking is empty"
+                    },
+                    "lifetime": "Updated in %s"
+                }
+            },
+            "downloads": {
+                "title": "Downloads",
+                "download": "Download",
+                "version": "Version",
+                "size": "Size",
+                "updated": "Updated",
+                "sha256": "SHA-256",
+                "empty": "No downloads are available yet."
+            },
+            "about": {
+                "title": "About the server",
+                "status": {
+                    "online": "Online",
+                    "offline": "Offline"
+                },
+                "info": {
+                    "max_level": "Maximum level",
+                    "max_master_level": "Maximum Master level",
+                    "experience": "Experience",
+                    "min_monster_level_up_master_level": "Minimum monster level to obtain Master experience",
+                    "maximum_zen_in_inventory": "Maximum zen in inventory",
+                    "maximum_zen_in_vault": "Maximum zen in vault",
+                    "max_character": "Maximum number of characters on one account",
+                    "max_character_party": "Characters in the party",
+                    "expires_drop_item": "Lifetime of dropped items"
+                },
+                "lifetime": "Updated in %s"
+            },
+            "character": {
+                "title": "Character",
+                "name": "Name",
+                "class": "Class",
+                "guild": "Guild",
+                "noguild": "Not guilds",
+                "level": "Level",
+                "resets": "Reset",
+                "strength": "Strength",
+                "agility": "Agility",
+                "vitality": "Vitality",
+                "energy": "Energy",
+                "leadership": "Leadership",
+                "lifetime": "Updated in %s"
+            },
+            "guild": {
+                "title": "Guild",
+                "info": {
+                    "name": "Name",
+                    "master": "Master",
+                    "members": "Members",
+                    "alliance": "Alliance",
+                    "score": "Score"
+                },
+                "member_guild": "Guild Members",
+                "status": {
+                    "1": "Member",
+                    "2": "Guild Master"
+                },
+                "table": {
+                    "rank": "#",
+                    "character": "Character",
+                    "class": "Class",
+                    "level": "Level",
+                    "reset": "Reset",
+                    "status": "Job title"
+                },
+                "lifetime": "Updated in %s"
+            },
+            "signup": {
+                "title": "Registration",
+                "subtitle": "New account!",
+                "form": {
+                    "alert": {},
+                    "loginName": {
+                        "label": "Username",
+                        "help": "Your username must consist of %d-%d Latin characters and numbers.",
+                        "alert": "The username is incorrect."
+                    },
+                    "password": {
+                        "label": "Password",
+                        "help": "Your password must consist of %d-%d Latin characters and must not contain spaces, special characters or emojis.",
+                        "alert": "The password is incorrect."
+                    },
+                    "email": {
+                        "label": "Mail",
+                        "help": "Valid email address",
+                        "alert": "The email address is incorrect."
+                    },
+                    "button": {
+                        "submit": "Register"
+                    }
+                }
+            },
+            "sigin": {
+                "title": "Authorization",
+                "form": {
+                    "alert": {},
+                    "loginName": {
+                        "label": "Username",
+                        "alert": "The username is incorrect."
+                    },
+                    "password": {
+                        "label": "Password",
+                        "alert": "The password is incorrect."
+                    },
+                    "button": {
+                        "submit": "LogIn"
+                    }
+                }
+            },
+            "account": {
+                "nav": {
+                    "user": {
+                        "information": "Information",
+                        "changepass": "Change password"
+                    },
+                    "character": {
+                        "reset": "Reset",
+                        "addstats": "Distribute stats",
+                        "teleport": "Teleport"
+                    }
+                },
+                "information": {
+                    "title": "Information",
+                    "subtitle": "Account",
+                    "loginName": "Username",
+                    "email": "E-mail address",
+                    "emailempty": "Not specified",
+                    "registrationDate": "Registration date",
+                    "allcharacter": "All characters"
+                },
+                "changepass": {
+                    "title": "Change password",
+                    "subtitle": "Account",
+                    "form": {
+                        "password": {
+                            "label": "Current Password",
+                            "help": "Current account password."
+                        },
+                        "newpassword": {
+                            "label": "New Password"
+                        },
+                        "renewpassword": {
+                            "label": "Repeat new password",
+                            "help": "Your password must consist of %d-%d Latin characters and must not contain spaces, special characters or emojis."
+                        },
+                        "button": {
+                            "submit": "Change password"
+                        }
+                    }
+                },
+                "reset": {
+                    "title": "Reset",
+                    "subtitle": "Character",
+                    "description": "When your character reaches the required level for Reset, he needs to reset the level. This will allow you to move on to the next stage of character development. With each reset, your character will become stronger and leveling up will be easier.",
+                    "requirementsforreset": "To perform a reset, you must:",
+                    "resetforreset": "Have reset %d (%d) or more;",
+                    "levelforreset": "Character level %d (%d);",
+                    "zenforreset": "Zen %s (%s);",
+                    "rewardforreset": "As a reward for the reset you receive:",
+                    "rewardpoint": "%d free points;",
+                    "form": {
+                        "button": {
+                            "submit": "Make a reset!"
+                        }
+                    }
+                },
+                "addstats": {
+                    "title": "Add stats",
+                    "subtitle": "Character",
+                    "description": "The stat distribution makes it much easier for you to assign stats to your character. If you have a lot of free stats, then here you can immediately add them in the required quantity.",
+                    "form": {
+                        "table": {
+                            "leveluppoints": "Free points: %s",
+                            "strength": "Strength: %s",
+                            "agility": "Dexterity: %s",
+                            "vitality": "Vitality: %s",
+                            "energy": "Energy: %s",
+                            "leadership": "Command: %s"
+                        },
+                        "button": {
+                            "submit": "Add stats"
+                        }
+                    }
+                },
+                "teleport": {
+                    "title": "Teleport",
+                    "subtitle": "Character",
+                    "description": "Using teleportation, you can transfer your character to any map that is available for movement.",
+                    "form": {
+                        "select": {
+                            "label": "Location"
+                        },
+                        "button": {
+                            "submit": "Move"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "http": {
+        "notFound": "Not found.",
+        "methodNotAllowed": "Method not allowed.",
+        "invalidCsrf": "Invalid CSRF token.",
+        "internalServerError": "Internal server error."
+    },
+    "install": {
+        "title": "Install MyOpenMuWeb",
+        "subtitle": "OpenMU CMS installation",
+        "language": {
+            "title": "Installation language",
+            "description": "Choose the language used by the installation wizard. This does not change the site default language.",
+            "current": "Current language"
+        },
+        "steps": {
+            "requirements": "Requirements",
+            "database": "PostgreSQL",
+            "api": "OpenMU API",
+            "complete": "Done"
+        },
+        "common": {
+            "back": "Back",
+            "edit": "Edit",
+            "continue": "Continue",
+            "test": "Test",
+            "install": "Install",
+            "ok": "OK",
+            "fail": "FAIL"
+        },
+        "requirements": {
+            "title": "Host check",
+            "description": "The installer checks only what the current engine requires.",
+            "labels": {
+                "php": "PHP >= {version}",
+                "literal": "{value}",
+                "coreFunctions": "PHP core functions",
+                "write": "Write: {path}"
+            },
+            "details": {
+                "value": "{value}",
+                "available": "available",
+                "missing": "not installed",
+                "enabled": "enabled",
+                "disabled": "disabled",
+                "localHttp": "local HTTP is allowed",
+                "httpsRequired": "HTTPS is required",
+                "writable": "writable",
+                "notWritable": "not writable",
+                "missingFunctions": "missing: {functions}"
+            }
+        },
+        "database": {
+            "title": "OpenMU PostgreSQL",
+            "description": "The installer verifies the connection and the OpenMU tables used by the CMS.",
+            "host": "Host",
+            "port": "Port",
+            "database": "Database",
+            "user": "User",
+            "password": "Password",
+            "passwordStored": "The password is stored only in the temporary server-side installer session.",
+            "testConnection": "Test connection"
+        },
+        "api": {
+            "title": "OpenMU Server API",
+            "description": "The API key is verified through the official Admin API. The Game Server address is used for TCP checks of ports read by the CMS from the OpenMU database.",
+            "apiUrl": "Admin API URL",
+            "apiKey": "API key",
+            "gameHost": "Game Server host",
+            "keyStored": "The API key is stored only in the temporary server-side installer session.",
+            "testApi": "Test API"
+        },
+        "complete": {
+            "title": "Installation completed successfully",
+            "description": "Save the token now. Only its SHA-256 hash is stored in configuration.",
+            "adminAddress": "Administration address",
+            "adminToken": "Administrator token",
+            "goSite": "Go to site",
+            "goAdmin": "Go to administration"
+        },
+        "messages": {
+            "requirementsFix": "Fix the required host requirements first.",
+            "requirementsPassed": "All required host requirements are satisfied.",
+            "databaseVerified": "The OpenMU PostgreSQL connection has been verified.",
+            "databaseTestFirst": "Test the PostgreSQL connection first.",
+            "apiVerified": "The OpenMU Admin API has been verified.",
+            "apiTestFirst": "Test the OpenMU Admin API first.",
+            "finalCheckFailed": "The final installation check failed. Configuration was not saved."
+        },
+        "errors": {
+            "invalidAction": "Invalid installer action.",
+            "operationFailed": "The installation operation failed.",
+            "invalidDatabase": "Invalid PostgreSQL connection parameters.",
+            "databaseUnavailable": "PostgreSQL is unavailable at the specified Host/Port.",
+            "databaseAuthFailed": "PostgreSQL rejected the user name or password.",
+            "databaseMissing": "The specified PostgreSQL database does not exist.",
+            "databaseConnectionFailed": "Unable to connect to PostgreSQL.",
+            "databaseConnectionFailedState": "Unable to connect to PostgreSQL (SQLSTATE {state}).",
+            "databaseOpenMuTable": "The PostgreSQL connection succeeded, but the OpenMU schema check failed for table {table}.",
+            "invalidApi": "Invalid OpenMU Admin API parameters.",
+            "invalidGameServerHost": "Invalid Game Server address.",
+            "apiRequestFailed": "OpenMU Admin API request failed.",
+            "apiInvalidJson": "OpenMU Admin API returned invalid JSON.",
+            "apiContractMismatch": "OpenMU Admin API status response does not match the expected contract."
+        }
+    }
+}

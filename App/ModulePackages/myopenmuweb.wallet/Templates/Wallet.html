@@ -1,0 +1,52 @@
+{% set wallet = attribute(page.account, 'myopenmuweb.wallet.account') %}
+<div class="page-heading">
+    <h1 class="title">{{ wallet.labels.title }}</h1>
+    <span class="page-heading__meta">{{ wallet.labels.subtitle }}</span>
+</div>
+
+<ul class="nav nav-tabs justify-content-center account-tabs">
+    {% for nav in page.account.nav %}
+        <li class="nav-item">
+            <a class="nav-link account-nav-link {{ nav.active }} text-decoration-none fw-bold" href="{{ url(nav.link) }}"{% if nav.active %} aria-current="page"{% endif %}>{{ nav.name }}</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% if wallet.balances %}
+<div class="row g-3 mb-4">
+    {% for balance in wallet.balances %}
+        <div class="col-md-6 col-xl-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">{{ balance.name }}</div>
+                    <div class="fs-3 fw-bold">{{ balance.balance|format_number }}{% if balance.symbol %} {{ balance.symbol }}{% endif %}</div>
+                    {% if not balance.enabled %}<div class="text-muted small">{{ balance.code }}</div>{% endif %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted mb-4">{{ wallet.labels.noBalances }}</p>
+{% endif %}
+
+<h2 class="h5">{{ wallet.labels.recent }}</h2>
+{% if wallet.history %}
+    <div class="table-responsive">
+        <table class="table theme-table align-middle">
+            <thead><tr><th>{{ wallet.labels.date }}</th><th>{{ wallet.labels.currency }}</th><th class="text-end">{{ wallet.labels.change }}</th><th>{{ wallet.labels.reason }}</th></tr></thead>
+            <tbody>
+            {% for row in wallet.history %}
+                <tr>
+                    <td>{{ row.createdAt }}</td>
+                    <td>{{ row.currencyName }}</td>
+                    <td class="text-end fw-bold">{% if row.amount > 0 %}+{% endif %}{{ row.amount|format_number }}{% if row.currencySymbol %} {{ row.currencySymbol }}{% endif %}</td>
+                    <td>{{ row.reason ?: row.source }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="text-muted">{{ wallet.labels.empty }}</p>
+{% endif %}
