@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — README language selection
+
+- Made Russian the default repository README and moved the full English version to README.en.md.
+- Added reciprocal language links and retained a compatibility link for README.ru.md.
+- Extended the existing Apache rule to protect README.en.md.
+
 ## 2026-12-21 — Repository documentation and license metadata
 
 - Added bilingual READMEs with links to the GitHub Wiki, contribution guidance and security reporting instructions.

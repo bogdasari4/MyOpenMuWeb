@@ -4,24 +4,24 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Module API 3](https://img.shields.io/badge/Module%20API-3-blue)](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Hooks)
 
-**English** · [Русский](README.ru.md) · [Documentation (Wiki)](https://github.com/bogdasari4/MyOpenMuWeb/wiki) · [Changelog](CHANGELOG.md)
+**Русский** · [English](README.en.md) · [Документация (Wiki)](https://github.com/bogdasari4/MyOpenMuWeb/wiki) · [История изменений](CHANGELOG.md)
 
-MyOpenMuWeb is an open-source, modular PHP CMS for [OpenMU](https://github.com/MUnique/OpenMU) game servers. It provides a public website, player account area and administration panel backed by PostgreSQL and the official OpenMU Admin API. No OpenMU source modification is required.
+MyOpenMuWeb — открытая модульная CMS на PHP для игровых серверов [OpenMU](https://github.com/MUnique/OpenMU). Включает публичный сайт, личный кабинет игрока и административную панель. Работает с PostgreSQL и официальным OpenMU Admin API, не требует изменения исходников игрового сервера.
 
-## Features
+## Возможности
 
-- Guided installation with database and API checks, language selection and private admin access.
-- Player registration and sign-in, account/character information, password changes, reset, stat allocation and teleport.
-- Character and guild rankings, character/guild profiles, configurable pages and sidebar blocks.
-- News from RSS, Atom and JSON Feed; downloads with groups, mirrors and optional SHA-256 checksums.
-- Administration, cache settings, Russian and English localization, Twig themes, request/cron scheduler.
-- Module API 3: verified ZIP installation, lifecycle, migrations, routes, menus, API, templates, translations, assets, events, jobs and inter-module services. Optional Wallet 1.0.2 package sources are included.
+- Мастер установки с проверкой БД и API, выбором языка и приватным доступом к админке.
+- Регистрация, вход, информация об аккаунте и персонажах, смена пароля, сбросы (Reset), распределение очков (Add Stats) и телепортация (Teleport).
+- Рейтинги персонажей и гильдий, информационные страницы, настраиваемые страницы и боковые блоки.
+- Новости RSS, Atom и JSON Feed; загрузки с группами, зеркалами и опциональными SHA-256.
+- Администрирование, кеширование, русский и английский языки, Twig-шаблоны и планировщик request/cron.
+- API модулей 3: проверка ZIP, жизненный цикл, миграции, маршруты, меню, API, шаблоны, переводы, ресурсы, события, задачи и межмодульные сервисы. В комплекте исходники опционального модуля Wallet 1.0.2.
 
-## Requirements
+## Требования
 
-PHP 8.2+, Composer, Apache (`mod_rewrite`, `.htaccess`, HTTPS outside real loopback), PostgreSQL used by OpenMU, official OpenMU Admin API and its API key. PHP needs PDO/`pdo_pgsql`, `intl`, SimpleXML, zlib, Sodium, OpenSSL and `allow_url_fopen`; GD is needed for guild marks. The installer checks the environment and writable paths.
+PHP 8.2+, Composer, Apache (`mod_rewrite`, `.htaccess`, HTTPS за пределами настоящего loopback), PostgreSQL OpenMU, официальный Admin API и его ключ. Расширения PHP: PDO/`pdo_pgsql`, `intl`, SimpleXML, zlib, Sodium, OpenSSL; параметр `allow_url_fopen`. Для гербов гильдий требуется GD. Инсталлятор проверяет окружение и права записи.
 
-## Quick start
+## Быстрая установка
 
 ```bash
 git clone https://github.com/bogdasari4/MyOpenMuWeb.git
@@ -29,39 +29,39 @@ cd MyOpenMuWeb
 composer install --no-dev --optimize-autoloader
 ```
 
-Place the project root (with `index.php` and `.htaccess`) under Apache. Open `/install` at the chosen mount path, for example `http://localhost/myopenmuweb/install` on WAMP or `https://example.com/install` in production. Complete the wizard and save the private admin URL and one-time token securely. Do not copy deployment secrets into Git. Composer generates `App/Package`; installed modules and runtime data are not distributed.
+Разместите корень проекта (с `index.php` и `.htaccess`) под Apache. Откройте `/install` по выбранному адресу, например `http://localhost/myopenmuweb/install` на WAMP или `https://example.com/install` на сервере. Завершите установку и сохраните приватный адрес админки и одноразовый токен в защищённом месте. Не публикуйте секреты установки в Git. Composer создаёт `App/Package`; установленные модули и рабочие данные не поставляются в репозитории.
 
-For updates, back up PostgreSQL and the existing deployment and test migration separately. The legacy configuration layout is not supported by CORE-R1.
+Перед обновлением сделайте резервную копию PostgreSQL и текущей установки, проверьте миграцию отдельно. CORE-R1 не поддерживает устаревшую структуру конфигурации.
 
-## Documentation
+## Документация
 
-| Guide | Description |
+| Раздел | Содержание |
 | --- | --- |
-| [Installation](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Installation) | Setup and updates |
-| [Administration](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Administration) | Settings, scheduler, module management |
-| [OpenMU](https://github.com/bogdasari4/MyOpenMuWeb/wiki/OpenMU) | API contract and compatibility |
-| [Architecture](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Architecture) | Core and project structure |
-| [Modules](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules) | Build and install your first module |
-| [Hooks](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Hooks) | Module API and events |
-| [Templates](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Templates) | Twig themes and localization |
-| [Wallet](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Wallet) | Optional Wallet module |
-| [Troubleshooting](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Troubleshooting) | Common errors and checks |
+| [Установка и обновление](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Installation) | Развёртывание и обновления |
+| [Администрирование](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Administration) | Настройки, планировщик, управление модулями |
+| [OpenMU](https://github.com/bogdasari4/MyOpenMuWeb/wiki/OpenMU) | Контракт API и совместимость |
+| [Архитектура ядра](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Architecture) | Структура проекта и ядра |
+| [Создание модулей](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules) | Разработка и установка первого модуля |
+| [Хуки и API](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Hooks) | API модулей и события |
+| [Шаблоны и локализация](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Templates) | Twig, темы и переводы |
+| [Wallet](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Wallet) | Опциональный модуль кошелька |
+| [Диагностика](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Troubleshooting) | Типичные ошибки и проверки |
 
-## Project status
+## Статус проекта
 
-Development checkpoint **CORE-R1**, module API **3**. The baseline source snapshot passed PHP lint (146 files) and the isolated installer first-screen smoke test. Real PostgreSQL/OpenMU integration and the complete regression suite are not yet verified; validate on a disposable account and a test deployment before production.
+Этап разработки **CORE-R1**, API модулей **3**. Базовый снимок исходников прошёл проверку PHP lint (146/146 файлов) и проверку первого экрана инсталлятора (HTTP 200). Интеграция с живым PostgreSQL/OpenMU и полный регрессионный набор ещё не проверены. Перед рабочим развёртыванием выполните проверки на тестовой установке с отдельным игровым аккаунтом.
 
-## Contributing and support
+## Участие в проекте
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Report ordinary bugs through [GitHub Issues](https://github.com/bogdasari4/MyOpenMuWeb/issues). Do not publish credentials or private security reports.
+Ознакомьтесь с [правилами участия](CONTRIBUTING.md) и [политикой безопасности](SECURITY.md). Об обычных ошибках сообщайте через [GitHub Issues](https://github.com/bogdasari4/MyOpenMuWeb/issues). Не публикуйте учётные данные и закрытые отчёты об уязвимостях.
 
-## License
+## Лицензия
 
-Distributed under the GNU General Public License, version 3 (GPL-3.0-only). See [LICENSE](LICENSE). Third-party dependencies retain their respective licenses. MyOpenMuWeb is an independent project and is not the OpenMU server itself.
+GNU General Public License, версия 3 (GPL-3.0-only). Полный текст — [LICENSE](LICENSE). Сторонние зависимости сохраняют собственные лицензии. MyOpenMuWeb — независимый проект, а не сам игровой сервер OpenMU.
 
-## Support the developer
+## Поддержка разработчика
 
-Thanks to the developer :relaxed:
+Спасибо за поддержку проекта!
 
 :credit_card: [donationalerts.com/r/bogdasar](https://www.donationalerts.com/r/bogdasar)
 
